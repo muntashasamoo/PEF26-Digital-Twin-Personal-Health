@@ -1,0 +1,14 @@
+{
+  "project": "PEF26 - Digital Twin for Personal Health",
+  "students": [
+    {"name": "Muntasha Samoo", "id": "S24CSC011"},
+    {"name": "", "id": "S24CSC011"}
+  ],
+  "dataset_description": "30-day continuous physiological wearable telemetry capturing Heart Rate, Resting Heart Rate, Sleep Duration, and Daily Steps. Includes 14-day calibration baseline and an injected deviation anomaly.",
+  "metrics_summary": {
+    "total_days": 30,
+    "metrics_tracked": ["heart_rate", "resting_heart_rate", "sleep_duration", "steps"],
+    "baseline_calibration_threshold_days": 14,
+    "anomaly_injected_day": 27
+  }
+}

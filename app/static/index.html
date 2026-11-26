@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Twin for Personal Health - Course Project PEF26</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Header Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+      
+      <!-- Brand & Project Info -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white text-lg font-bold shadow-md shadow-blue-500/20">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">Digital Twin for Personal Health</h1>
+          <p class="text-xs text-slate-500">Group: Muntasha Samoo (S24CSC011)</p>
+        </div>
+      </div>
+
+      <!-- User Session Actions -->
+      <div id="authHeaderControls" class="flex items-center space-x-4">
+        <!-- Logged out state buttons -->
+        <div id="loggedOutButtons" class="space-x-2">
+          <button onclick="showAuthModal('login')" class="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-blue-600">Login</button>
+          <button onclick="showAuthModal('register')" class="px-3.5 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm">Register</button>
+        </div>
+
+        <!-- Logged in user profile & badges -->
+        <div id="loggedInProfile" class="hidden flex items-center space-x-3">
+          <!-- Notification Bell -->
+          <button onclick="switchTab('alerts')" class="relative p-2 text-slate-500 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition" title="Anomaly Alerts">
+            <i class="fa-solid fa-bell text-lg"></i>
+            <span id="unreadBadge" class="hidden absolute top-1 right-1 w-2.5 h-2.5 bg-red-600 rounded-full border-2 border-white"></span>
+          </button>
+
+          <!-- User Role & Name Badge -->
+          <div class="text-right">
+            <div id="userNameDisplay" class="text-xs font-bold text-slate-800">User</div>
+            <span id="userRoleBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase bg-blue-100 text-blue-700">Patient</span>
+          </div>
+
+          <!-- Logout Button -->
+          <button onclick="handleLogout()" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Navigation Tabs Bar (Logged in only) -->
+    <div id="navTabsBar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 flex space-x-1 overflow-x-auto">
+      <button onclick="switchTab('dashboard')" id="tabBtn-dashboard" class="tab-btn px-4 py-2.5 text-xs font-semibold border-b-2 border-blue-600 text-blue-600 flex items-center space-x-1.5">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard (Twin)</span>
+      </button>
+      <button onclick="switchTab('trends')" id="tabBtn-trends" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-chart-line"></i><span>Trends (7d/30d)</span>
+      </button>
+      <button onclick="switchTab('forecast')" id="tabBtn-forecast" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-wand-magic-sparkles"></i><span>7-Day ML Forecast & Risk</span>
+      </button>
+      <button onclick="switchTab('wearables')" id="tabBtn-wearables" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-watch"></i><span>Wearables & Sync</span>
+      </button>
+      <button onclick="switchTab('alerts')" id="tabBtn-alerts" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-triangle-exclamation"></i><span>Alerts & History</span>
+      </button>
+      <button onclick="switchTab('doctor')" id="tabBtn-doctor" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-user-doctor"></i><span>Doctor Portal</span>
+      </button>
+      <button onclick="switchTab('admin')" id="tabBtn-admin" class="tab-btn hidden px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-purple-600 hover:text-purple-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-shield-halved"></i><span>Admin Console</span>
+      </button>
+      <button onclick="switchTab('settings')" id="tabBtn-settings" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-gear"></i><span>Settings & Privacy</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Medical Disclaimer Banner (FR-15, US-15) -->
+  <div class="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs text-amber-900 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto flex items-center space-x-2">
+      <i class="fa-solid fa-circle-exclamation text-amber-600"></i>
+      <span><strong>Medical Disclaimer:</strong> The Digital Twin for Personal Health is an educational decision-support tool. It does not provide medical diagnosis or replace clinical advice.</span>
+    </div>
+  </div>
+
+  <!-- Main Application Body -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- 1. DASHBOARD VIEW (FR-07) -->
+    <div id="view-dashboard" class="space-y-6">
+      
+      <!-- Baseline Calibration Status Header (FR-06) -->
+      <div class="card p-5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="text-xs uppercase tracking-wider font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">Personal Health Baseline</span>
+              <span id="baselineStatePill" class="text-xs font-bold bg-white text-blue-700 px-2.5 py-0.5 rounded-full">Calibrating</span>
+            </div>
+            <h2 id="baselineHeaderTitle" class="text-xl font-bold mt-1">14-Day Baseline Progress</h2>
+            <p id="baselineHeaderSubtitle" class="text-xs text-blue-100 mt-0.5">Your digital twin requires 14 days of valid wearable data to learn your normal physiological pattern.</p>
+          </div>
+          
+          <!-- Quick Export & Sync buttons -->
+          <div class="flex items-center space-x-2">
+            <button onclick="triggerSyncNow()" class="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition">
+              <i class="fa-solid fa-rotate"></i><span>Sync Now</span>
+            </button>
+            <button onclick="exportPdfReport()" class="px-3.5 py-2 bg-white text-blue-700 hover:bg-blue-50 rounded-lg text-xs font-bold shadow flex items-center space-x-1.5 transition">
+              <i class="fa-solid fa-file-pdf text-red-600"></i><span>Export PDF Report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-4">
+          <div class="flex justify-between text-xs font-medium text-blue-100 mb-1">
+            <span id="baselineProgressText">Accumulated: 0 / 14 Days</span>
+            <span id="baselinePercentText">0%</span>
+          </div>
+          <div class="w-full bg-blue-900/40 rounded-full h-2.5 overflow-hidden">
+            <div id="baselineProgressBar" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Biometric Cards Grid (Latest Vitals vs Baseline) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Metric 1: Heart Rate -->
+        <div class="card p-5 relative overflow-hidden">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Heart Rate</span>
+            <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+          </div>
+          <div class="flex items-baseline space-x-2">
+            <span id="card-hr-val" class="text-3xl font-bold text-slate-900">--</span>
+            <span class="text-xs text-slate-500 font-medium">bpm</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-slate-500">Baseline Range:</span>
+            <span id="card-hr-base" class="font-semibold text-slate-700">-- - -- bpm</span>
+          </div>
+          <div class="mt-2 flex justify-between items-center">
+            <span id="badge-hr-status" class="badge-normal">NORMAL</span>
+            <span id="card-hr-mean" class="text-[11px] text-slate-400">Mean: --</span>
+          </div>
+        </div>
+
+        <!-- Metric 2: Resting Heart Rate -->
+        <div class="card p-5 relative overflow-hidden">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Resting HR</span>
+            <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+              <i class="fa-solid fa-bed-pulse"></i>
+            </div>
+          </div>
+          <div class="flex items-baseline space-x-2">
+            <span id="card-rhr-val" class="text-3xl font-bold text-slate-900">--</span>
+            <span class="text-xs text-slate-500 font-medium">bpm</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-slate-500">Baseline Range:</span>
+            <span id="card-rhr-base" class="font-semibold text-slate-700">-- - -- bpm</span>
+          </div>
+          <div class="mt-2 flex justify-between items-center">
+            <span id="badge-rhr-status" class="badge-normal">NORMAL</span>
+            <span id="card-rhr-mean" class="text-[11px] text-slate-400">Mean: --</span>
+          </div>
+        </div>
+
+        <!-- Metric 3: Sleep Duration -->
+        <div class="card p-5 relative overflow-hidden">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Sleep Duration</span>
+            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i class="fa-solid fa-moon"></i>
+            </div>
+          </div>
+          <div class="flex items-baseline space-x-2">
+            <span id="card-sleep-val" class="text-3xl font-bold text-slate-900">--</span>
+            <span class="text-xs text-slate-500 font-medium">hours</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-slate-500">Baseline Range:</span>
+            <span id="card-sleep-base" class="font-semibold text-slate-700">-- - -- hrs</span>
+          </div>
+          <div class="mt-2 flex justify-between items-center">
+            <span id="badge-sleep-status" class="badge-normal">NORMAL</span>
+            <span id="card-sleep-mean" class="text-[11px] text-slate-400">Mean: --</span>
+          </div>
+        </div>
+
+        <!-- Metric 4: Daily Steps -->
+        <div class="card p-5 relative overflow-hidden">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Daily Steps</span>
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i class="fa-solid fa-person-walking"></i>
+            </div>
+          </div>
+          <div class="flex items-baseline space-x-2">
+            <span id="card-steps-val" class="text-3xl font-bold text-slate-900">--</span>
+            <span class="text-xs text-slate-500 font-medium">steps</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-slate-500">Baseline Range:</span>
+            <span id="card-steps-base" class="font-semibold text-slate-700">-- - --</span>
+          </div>
+          <div class="mt-2 flex justify-between items-center">
+            <span id="badge-steps-status" class="badge-normal">NORMAL</span>
+            <span id="card-steps-mean" class="text-[11px] text-slate-400">Mean: --</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Summary Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Chart 1: RHR Trend -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-sm font-bold text-slate-800">Resting Heart Rate (Recent Trend vs Baseline)</h3>
+            <span class="text-xs text-slate-400">bpm</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-dash-rhr"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Sleep Trend -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-sm font-bold text-slate-800">Sleep Duration (Recent Trend vs Baseline)</h3>
+            <span class="text-xs text-slate-400">hours</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="chart-dash-sleep"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 2. TRENDS ANALYTICS VIEW (FR-08) -->
+    <div id="view-trends" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Biometric Trend Analytics (FR-08)</h2>
+          <p class="text-xs text-slate-500">Interactive time-series charts with personalized baseline reference bounds.</p>
+        </div>
+        <!-- 7-Day vs 30-Day Period Selector (US-08) -->
+        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-1 shadow-sm">
+          <button onclick="setTrendPeriod(7)" id="periodBtn-7" class="px-3.5 py-1.5 text-xs font-semibold rounded-md bg-blue-600 text-white transition">7 Days</button>
+          <button onclick="setTrendPeriod(30)" id="periodBtn-30" class="px-3.5 py-1.5 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition">30 Days</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Heart Rate (bpm)</h3>
+          <div class="chart-container"><canvas id="chart-trend-hr"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Resting Heart Rate (bpm)</h3>
+          <div class="chart-container"><canvas id="chart-trend-rhr"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Sleep Duration (hours)</h3>
+          <div class="chart-container"><canvas id="chart-trend-sleep"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-3">Daily Step Count (steps)</h3>
+          <div class="chart-container"><canvas id="chart-trend-steps"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 7-DAY ML FORECAST & RISK VIEW (FR-11) -->
+    <div id="view-forecast" class="hidden space-y-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">7-Day Predictive Health Forecast (FR-11)</h2>
+          <p class="text-xs text-slate-500">Machine learning projection for Resting Heart Rate and Sleep Duration.</p>
+        </div>
+        <span class="badge-normal text-xs font-bold" id="forecastConfidenceBadge">Confidence: --%</span>
+      </div>
+
+      <!-- Risk Level Summary Banner -->
+      <div id="riskLevelCard" class="card p-6 border-l-4 border-l-emerald-500 bg-white shadow-md">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Overall Health Risk Level</span>
+            <div class="flex items-center space-x-3 mt-1">
+              <span id="forecastRiskText" class="text-2xl font-black text-emerald-600">LOW RISK</span>
+              <span id="forecastScorePill" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Risk Score: 0/10</span>
+            </div>
+            <p id="forecastAdviceText" class="text-sm text-slate-600 mt-2 font-medium">Your physiological vitals align with your learned baseline.</p>
+          </div>
+
+          <!-- NFR-10 Model Accuracy Badge -->
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
+            <div class="font-bold text-slate-800 flex items-center space-x-1">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i>
+              <span>NFR-10 Accuracy Verified</span>
+            </div>
+            <div class="mt-1 text-[11px] space-y-0.5">
+              <div>RHR Model MAE: <span id="rhrMaeVal" class="font-mono font-bold">--</span> (Naive: <span id="rhrNaiveVal" class="font-mono">--</span>)</div>
+              <div>Sleep Model MAE: <span id="sleepMaeVal" class="font-mono font-bold">--</span> (Naive: <span id="sleepNaiveVal" class="font-mono">--</span>)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contributing Factors List (US-11) -->
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Contributing Physiological Factors:</h4>
+          <ul id="contributingFactorsList" class="text-xs text-slate-600 space-y-1 list-disc list-inside">
+            <li>Evaluating trend dynamics...</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 7-Day Day-by-Day Forecast Table -->
+      <div class="card p-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">7-Day Day-by-Day Forecast Schedule</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600">
+            <thead class="bg-slate-50 text-slate-700 font-bold uppercase border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">Forecast Day</th>
+                <th class="py-2.5 px-3">Target Date</th>
+                <th class="py-2.5 px-3">Projected Resting HR (bpm)</th>
+                <th class="py-2.5 px-3">Projected Sleep Duration (hrs)</th>
+                <th class="py-2.5 px-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="forecastTableBody" class="divide-y divide-slate-100">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. WEARABLES & SYNC VIEW (FR-03, FR-04) -->
+    <div id="view-wearables" class="hidden space-y-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Wearables Integration & Telemetry Sync (FR-03, FR-04)</h2>
+          <p class="text-xs text-slate-500">Connect your smartwatch, fitness ring, or health tracker.</p>
+        </div>
+        <button onclick="triggerSyncNow()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow flex items-center space-x-1.5 transition">
+          <i class="fa-solid fa-rotate"></i><span>Sync Now (Manual)</span>
+        </button>
+      </div>
+
+      <!-- Active Connection Status Card -->
+      <div class="card p-5 bg-white">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div class="flex items-center space-x-3">
+            <div id="wearableStatusIcon" class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-link-slash"></i>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <span id="wearableConnectionBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Not Connected</span>
+                <span id="wearableProviderName" class="text-xs font-semibold text-slate-400">None</span>
+              </div>
+              <h3 id="wearableDeviceName" class="text-base font-bold text-slate-900 mt-0.5">No Wearable Connected</h3>
+              <p class="text-xs text-slate-500">Last synchronized: <span id="wearableLastSync" class="font-medium text-slate-700">Never</span></p>
+            </div>
+          </div>
+
+          <div class="space-x-2">
+            <button id="btnDisconnectWearable" onclick="disconnectWearable()" class="hidden px-3.5 py-2 border border-red-200 text-red-600 hover:bg-red-50 rounded-lg text-xs font-semibold transition">
+              Disconnect Wearable
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supported Providers Grid -->
+      <h3 class="text-sm font-bold text-slate-800 pt-2">Available Wearable Platforms</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Google Health & Fitbit -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-lg mb-3">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Google Health / Fitbit</h4>
+            <p class="text-xs text-slate-500 mt-1">Direct OAuth 2.0 sync for Fitbit Sense, Versa, Charge, and Pixel Watch.</p>
+          </div>
+          <button onclick="connectWearable('google_health', 'Fitbit Sense 2')" class="mt-4 w-full py-2 bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold rounded-lg transition">Connect</button>
+        </div>
+
+        <!-- Oura Ring -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3">
+              <i class="fa-solid fa-ring"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Oura Ring</h4>
+            <p class="text-xs text-slate-500 mt-1">Oura Cloud API v2 for sleep staging, resting HR, and readiness.</p>
+          </div>
+          <button onclick="connectWearable('oura', 'Oura Ring Gen3')" class="mt-4 w-full py-2 bg-purple-50 text-purple-700 hover:bg-purple-100 text-xs font-bold rounded-lg transition">Connect</button>
+        </div>
+
+        <!-- WHOOP -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center text-lg mb-3">
+              <i class="fa-solid fa-stopwatch"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">WHOOP 4.0</h4>
+            <p class="text-xs text-slate-500 mt-1">WHOOP Developer API for strain, continuous recovery, and sleep debt.</p>
+          </div>
+          <button onclick="connectWearable('whoop', 'WHOOP Strap 4.0')" class="mt-4 w-full py-2 bg-orange-50 text-orange-700 hover:bg-orange-100 text-xs font-bold rounded-lg transition">Connect</button>
+        </div>
+
+        <!-- Apple Health -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-lg mb-3">
+              <i class="fa-brands fa-apple"></i>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm">Apple HealthKit</h4>
+            <p class="text-xs text-slate-500 mt-1">Apple Watch health metrics export and cloud ingestion bridge.</p>
+          </div>
+          <button onclick="connectWearable('apple_health', 'Apple Watch Series 9')" class="mt-4 w-full py-2 bg-slate-100 text-slate-800 hover:bg-slate-200 text-xs font-bold rounded-lg transition">Connect</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5. ALERTS & ANOMALY HISTORY VIEW (FR-10) -->
+    <div id="view-alerts" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Health Anomaly Alerts & History (FR-10, US-10)</h2>
+          <p class="text-xs text-slate-500">Automated in-app alerts dispatched within 5 minutes of detected biometric deviations (NFR-07).</p>
+        </div>
+        <div class="flex items-center space-x-3">
+          <label class="flex items-center space-x-2 text-xs font-medium text-slate-600 cursor-pointer">
+            <input type="checkbox" id="emailAlertToggle" onchange="toggleEmailAlerts(this.checked)" class="rounded text-blue-600 focus:ring-blue-500">
+            <span>Email Alerts Enabled</span>
+          </label>
+          <button onclick="markAllAlertsRead()" class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-white border border-slate-200 rounded-lg shadow-sm">Mark All Read</button>
+        </div>
+      </div>
+
+      <!-- Alerts List (Newest First) -->
+      <div class="card p-5">
+        <div id="alertsListContainer" class="divide-y divide-slate-100 space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. DOCTOR COLLABORATION VIEW (FR-12) -->
+    <div id="view-doctor" class="hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Doctor Collaboration Portal (FR-12, US-12)</h2>
+        <p class="text-xs text-slate-500">Share your digital twin with clinical professionals in secure, read-only mode (NFR-04).</p>
+      </div>
+
+      <!-- Patient Section: Share with Doctor -->
+      <div id="patientShareSection" class="card p-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-2">Share Digital Twin with a Registered Doctor</h3>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="email" id="shareDoctorEmailInput" placeholder="doctor@hospital.org" class="flex-1 px-3.5 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          <button onclick="shareWithDoctor()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow transition">Grant Read-Only Access</button>
+        </div>
+
+        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mt-6 mb-2">Active Healthcare Shares:</h4>
+        <div id="activeSharesList" class="space-y-2">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Doctor Section: View Shared Patients (Only visible for doctor role) -->
+      <div id="doctorReviewSection" class="card p-5 hidden">
+        <div class="flex items-center space-x-2 mb-4">
+          <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">DOCTOR REVIEW MODE (READ-ONLY)</span>
+        </div>
+        <h3 class="text-sm font-bold text-slate-800 mb-3">Patients Who Have Shared Access With You:</h3>
+        <div id="doctorPatientList" class="space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. ADMIN CONSOLE VIEW (FR-16) -->
+    <div id="view-admin" class="hidden space-y-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="text-xl font-bold text-purple-900">Administrator Console (FR-16, US-16)</h2>
+          <p class="text-xs text-slate-500">Manage user accounts and system telemetry. Health data is strictly redacted (NFR-04).</p>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">RBAC: System Admin</span>
+      </div>
+
+      <div class="card p-5">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600">
+            <thead class="bg-slate-50 text-slate-700 font-bold uppercase border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">ID</th>
+                <th class="py-2.5 px-3">Name</th>
+                <th class="py-2.5 px-3">Email Address</th>
+                <th class="py-2.5 px-3">Role</th>
+                <th class="py-2.5 px-3">Account Status</th>
+                <th class="py-2.5 px-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminUserTableBody" class="divide-y divide-slate-100">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. SETTINGS & PRIVACY VIEW (FR-02, FR-14) -->
+    <div id="view-settings" class="hidden space-y-6">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">Settings, Consent & Privacy (FR-02, FR-14)</h2>
+        <p class="text-xs text-slate-500">Manage your data collection consent and account privacy compliance.</p>
+      </div>
+
+      <!-- Consent Management Card (FR-02, US-02) -->
+      <div class="card p-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-1">Health Data Collection Consent</h3>
+        <p class="text-xs text-slate-500 mb-4">You have full ownership of your biometric telemetry. Withdrawing consent halts all automatic wearable sync immediately.</p>
+        
+        <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <div>
+            <div id="consentStatusText" class="text-xs font-bold text-slate-800">Consent: Checking...</div>
+            <div id="consentDateText" class="text-[11px] text-slate-500">Timestamp: --</div>
+          </div>
+          <button id="toggleConsentBtn" onclick="toggleConsent()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition bg-red-50 text-red-700 hover:bg-red-100">
+            Withdraw Consent
+          </button>
+        </div>
+      </div>
+
+      <!-- Delete Account & Data Card (FR-14, US-14, NFR-05) -->
+      <div class="card p-5 border-l-4 border-l-red-500">
+        <h3 class="text-sm font-bold text-red-900 mb-1">Delete Account & Purge Health Data (GDPR / Privacy)</h3>
+        <p class="text-xs text-slate-500 mb-4">Permanently deletes your account and cascades the purge of all health metrics, baseline models, alerts, and doctor shares (NFR-05). Subsequent logins are strictly denied.</p>
+        
+        <button onclick="showDeleteAccountModal()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg shadow transition">
+          Delete My Account Permanently
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    <p>Software Engineering Course Project &copy; 2026. PEF26 - Digital Twin for Personal Health.</p>
+    <p class="mt-0.5">Submitted by Muntasha Samoo (S24CSC011)</p>
+  </footer>
+
+  <!-- AUTHENTICATION MODAL (Register / Login / Demo Switcher) -->
+  <div id="authModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="card max-w-md w-full p-6 shadow-2xl relative">
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mx-auto text-xl mb-2 shadow-lg shadow-blue-500/20">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h3 id="authModalTitle" class="text-lg font-bold text-slate-900">Sign In to Your Health Twin</h3>
+        <p class="text-xs text-slate-500 mt-1">Course Project PEF26 - Digital Twin for Personal Health</p>
+      </div>
+
+      <!-- One-Click Instant Demo Login Buttons -->
+      <div class="mb-5 p-3 bg-blue-50/70 rounded-xl border border-blue-100">
+        <span class="text-[11px] font-bold text-blue-900 uppercase tracking-wider block mb-2 text-center">Quick Demo Accounts (One-Click)</span>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="fillDemo('user@digitaltwin.io', 'Password123!')" class="py-1.5 px-2 bg-white hover:bg-blue-100 text-blue-700 text-[11px] font-bold rounded shadow-sm border border-blue-200">Patient Twin</button>
+          <button onclick="fillDemo('doctor@hospital.org', 'DoctorPass123!')" class="py-1.5 px-2 bg-white hover:bg-blue-100 text-teal-700 text-[11px] font-bold rounded shadow-sm border border-teal-200">Doctor MD</button>
+          <button onclick="fillDemo('admin@digitaltwin.io', 'AdminPass123!')" class="py-1.5 px-2 bg-white hover:bg-blue-100 text-purple-700 text-[11px] font-bold rounded shadow-sm border border-purple-200">System Admin</button>
+        </div>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="nameFieldGroup" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+          <input type="text" id="authNameInput" placeholder="Jane Doe" class="w-full px-3.5 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+          <input type="email" id="authEmailInput" required placeholder="user@digitaltwin.io" class="w-full px-3.5 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-1">
+            <label class="block text-xs font-semibold text-slate-700">Password</label>
+            <span class="text-[10px] text-slate-400">Min 8 characters</span>
+          </div>
+          <input type="password" id="authPasswordInput" required placeholder="••••••••" class="w-full px-3.5 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div id="roleFieldGroup" class="hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Account Role</label>
+          <select id="authRoleSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs">
+            <option value="user">Patient / Health Individual</option>
+            <option value="doctor">Medical Professional (Doctor)</option>
+          </select>
+        </div>
+
+        <div id="authErrorMsg" class="hidden p-2.5 bg-red-50 text-red-700 rounded-lg text-xs font-medium"></div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-md shadow-blue-500/20 transition">
+          Sign In
+        </button>
+      </form>
+
+      <div class="mt-4 text-center">
+        <button id="toggleAuthModeBtn" onclick="toggleAuthMode()" class="text-xs text-blue-600 hover:underline font-medium">
+          Need an account? Register here
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE ACCOUNT CONFIRMATION MODAL -->
+  <div id="deleteModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="card max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="text-base font-bold text-red-600 mb-2">Confirm Permanent Account Deletion</h3>
+      <p class="text-xs text-slate-500 mb-4">Please confirm your password to permanently deactivate your account and purge all health metrics.</p>
+      <input type="password" id="deleteConfirmPassword" placeholder="Enter your password" class="w-full px-3.5 py-2 border border-slate-200 rounded-lg text-xs mb-3">
+      <div id="deleteErrorMsg" class="hidden text-xs text-red-600 mb-3"></div>
+      <div class="flex justify-end space-x-2">
+        <button onclick="hideDeleteAccountModal()" class="px-3.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+        <button onclick="confirmAccountDeletion()" class="px-3.5 py-1.5 text-xs bg-red-600 text-white font-bold rounded-lg hover:bg-red-700">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

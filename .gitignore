@@ -1,0 +1,28 @@
+# Python environment
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Testing & Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases & logs (Do not commit live credentials or user data per Deliverable 5)
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Sensitive credentials
+.env
+.env.local
+
+# Operating System files
+.DS_Store
+Thumbs.db

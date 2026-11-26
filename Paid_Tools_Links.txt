@@ -1,0 +1,123 @@
+================================================================================
+COURSE PROJECT: PEF26 - DIGITAL TWIN FOR PERSONAL HEALTH
+PAID AND PREMIUM TOOLS, SERVICES, AND PLATFORMS DISCLOSURE
+================================================================================
+
+Course: Software Engineering Course Project
+Project Title: Digital Twin for Personal Health
+Group Members:
+  - Muntasha Samoo (Student ID: S24CSC011)
+  -  (Student ID: S24CSC011)
+Date: November 2026
+
+--------------------------------------------------------------------------------
+1. OVERVIEW OF PROJECT PHILOSOPHY & COST MODEL
+--------------------------------------------------------------------------------
+In our project proposal and requirements specification, we identified a critical 
+market gap in existing commercial digital twin and wearable health platforms 
+(e.g., Twin Health Whole Body Twin, Oura Ring Membership, Google Health Premium, 
+WHOOP Memberships). These commercial systems lock personalized predictive 
+insights, baseline machine learning models, and early warning anomaly detection 
+behind expensive monthly or annual subscriptions ($5.99/mo to $99.99/yr) or 
+mandatory proprietary hardware ($299+).
+
+Our project was deliberately designed with an open-source, accessible, and 
+zero-cost philosophy:
+  * The core application runs locally or on self-hosted infrastructure.
+  * Machine learning models (baseline computation, anomaly detection, 7-day trend 
+    forecasting) are executed using open-source Python data science libraries 
+    (Scikit-Learn, NumPy, SciPy, Pandas).
+  * The database utilizes SQLite with AES-256 field-level encryption, requiring no 
+    paid cloud database licenses.
+  * PDF generation utilizes open-source ReportLab and FPDF2 engines.
+
+Below is the complete disclosure of all platforms, developer tools, and APIs 
+referenced, investigated, or used during research, design, project management, 
+and development, along with their pricing tiers and official links.
+
+--------------------------------------------------------------------------------
+2. PAID / FREEMIUM TOOLS AND SERVICES CATALOG
+--------------------------------------------------------------------------------
+
+1. Trello (by Atlassian) - Project Management & Agile Sprint Tracking
+   - Category: Agile Project Management & Scrum Boards
+   - Official Link: https://trello.com
+   - Project Resource Link: https://trello.com/b/digital-twin-personal-health (Project Board)
+   - Tier Used in Project: Free Tier ($0.00 / month)
+   - Premium / Paid Tier Details:
+     * Standard: $5.00 / user / month
+     * Premium: $10.00 / user / month (Advanced checklists, Gantt timeline views, unlimited automation)
+     * Enterprise: $17.50 / user / month
+   - Usage in Project:
+     Used to organize the Product Backlog into 16 User Stories (US-01 through US-16) 
+     across Sprints 1 to 5, using MoSCoW prioritization tags (Must Have, Should Have, 
+     Could Have) and acceptance criteria checklists.
+
+2. WHOOP Developer API & WHOOP Membership (Commercial Reference)
+   - Category: Commercial Wearable Sensor Platform & Cloud API
+   - Official Link: https://www.whoop.com
+   - Developer Portal: https://developer.whoop.com
+   - Tier Details:
+     * WHOOP One-Year Membership: $239 / year
+     * WHOOP Monthly Membership: $30 / month
+     * Developer API Access: Requires approved WHOOP developer application and active 
+       hardware subscription.
+   - Usage in Project:
+     Analyzed during the Project Proposal literature review (Section 4.4). Data schemas 
+     for continuous heart rate, resting heart rate, recovery, and sleep duration were 
+     modeled in our synthetic Wearables Connector to simulate WHOOP cloud ingestion without 
+     requiring users to purchase paid hardware or subscriptions.
+
+3. Oura Cloud API & Oura Ring (Commercial Reference)
+   - Category: Smart Ring Biosensor Platform
+   - Official Link: https://ouraring.com
+   - Developer Portal: https://cloud.ouraring.com/docs/
+   - Tier Details:
+     * Oura Ring Hardware: $299 - $549
+     * Oura Monthly Membership: $5.99 / month or $69.99 / year
+     * Oura API Sandbox: Free for registered users with an active Oura account.
+   - Usage in Project:
+     Studied during the literature review (Section 4.2). Biometric payload structures 
+     (sleep stages, resting heart rate trends, readiness baselines) were referenced to 
+     format our digital twin data schema.
+
+4. Google Health / Fitbit Web API (Google Developer Console)
+   - Category: Consumer Health Wearable Ecosystem
+   - Official Link: https://support.google.com/googlehealth/answer/17068213
+   - Developer Portal: https://dev.fitbit.com/build/reference/web-api/
+   - Tier Details:
+     * Google Health Free Tier: Basic tracking
+     * Google Health Premium: $9.99 / month or $99.99 / year (Gemini Health Coach AI)
+     * Fitbit Web API: Free tier allows up to 150 API calls per hour per user.
+   - Usage in Project:
+     Studied during the literature review (Section 4.3). Our Wearables Connector mimics 
+     the OAuth 2.0 flow and time-series endpoints (`/1/user/-/activities/heart/date/`) 
+     for non-commercial, privacy-respecting local simulation.
+
+5. Twin Health Whole Body Digital Twin (Commercial Reference)
+   - Category: Clinical Metabolic Disease Management Platform
+   - Official Link: https://ind.twinhealth.com/
+   - Tier Details:
+     * Managed Care Service: $1,200 - $3,000+ per year (typically employer or insurance-sponsored)
+   - Usage in Project:
+     Benchmarked in our Project Proposal (Section 4.1). Used as the commercial gold 
+     standard for digital twins in chronic metabolic management, contrasting against our 
+     lightweight, low-cost, general-purpose personal health model.
+
+6. GitHub (by Microsoft) - Version Control & Code Repository
+   - Category: Code Hosting and CI/CD
+   - Official Link: https://github.com
+   - Project Repository: Course Project Submission Repository
+   - Tier Used in Project: Free Public/Academic Repository ($0.00)
+   - Premium / Paid Tier Details:
+     * GitHub Team: $4.00 / user / month
+     * GitHub Enterprise: $21.00 / user / month
+
+--------------------------------------------------------------------------------
+3. SUMMARY & DECLARATION
+--------------------------------------------------------------------------------
+No student funds or course budget were expended on paid subscriptions or proprietary 
+licenses to build, test, and demonstrate this working project. All external paid 
+services listed above were either utilized under their official Free Tiers (Trello, 
+GitHub) or studied as commercial benchmarks (WHOOP, Oura, Twin Health, Google Health) 
+to design a free, open-source, privacy-preserving, and student-accessible alternative.

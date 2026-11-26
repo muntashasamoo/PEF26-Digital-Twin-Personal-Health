@@ -11,7 +11,6 @@
 > **Course:** Software Engineering Course Project  
 > **Group Details:**  
 > * **Muntasha Samoo** 
-> **Submission Date:** November 2026  
 
 ---
 

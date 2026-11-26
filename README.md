@@ -10,8 +10,7 @@
 > **Final Course Project Submission**  
 > **Course:** Software Engineering Course Project  
 > **Group Details:**  
-> * **Muntasha Samoo** — Student ID: `S24CSC011`  
-> * **** — Student ID: `S24CSC011`  
+> * **Muntasha Samoo** 
 > **Submission Date:** November 2026  
 
 ---

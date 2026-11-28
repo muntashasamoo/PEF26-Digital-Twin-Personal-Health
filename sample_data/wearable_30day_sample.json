@@ -2,7 +2,7 @@
   "project": "PEF26 - Digital Twin for Personal Health",
   "students": [
     {"name": "Muntasha Samoo", "id": "S24CSC011"},
-    {"name": "", "id": "S24CSC011"}
+    {"name": "Zuhaib Rasool", "id": "S24CSC018"}
   ],
   "dataset_description": "30-day continuous physiological wearable telemetry capturing Heart Rate, Resting Heart Rate, Sleep Duration, and Daily Steps. Includes 14-day calibration baseline and an injected deviation anomaly.",
   "metrics_summary": {

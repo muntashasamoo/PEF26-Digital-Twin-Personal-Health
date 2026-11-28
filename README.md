@@ -10,7 +10,9 @@
 > **Final Course Project Submission**  
 > **Course:** Software Engineering Course Project  
 > **Group Details:**  
-> * **Muntasha Samoo** 
+> * **Muntasha Samoo** — Student ID: `S24CSC011`  
+> * **Zuhaib Rasool** — Student ID: `S24CSC018`  
+> **Submission Date:** November 2026  
 
 ---
 
@@ -298,4 +300,4 @@ tests/test_wearables_sync.py::test_wearable_sync_and_retry_resilience_nfr08 PASS
 ---
 
 ### Academic Integrity & Course Declaration
-This course project was developed, tested, and documented by **Muntasha Samoo (S24CSC011)** and ** (S24CSC011)** for the **Software Engineering Course Project (PEF26)**. All source code, architectural documentation, and deliverables are submitted in fulfillment of final evaluation requirements.
+This course project was developed, tested, and documented by **Muntasha Samoo (S24CSC011)** and **Zuhaib Rasool (S24CSC018)** for the **Software Engineering Course Project (PEF26)**. All source code, architectural documentation, and deliverables are submitted in fulfillment of final evaluation requirements.

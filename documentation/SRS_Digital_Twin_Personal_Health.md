@@ -10,7 +10,7 @@
 | No. | Student Name | Student ID | Academic Email |
 | :---: | :--- | :---: | :--- |
 | **1** | **Muntasha Samoo** | **S24CSC011** | Muntasha Samoo (S24CSC011) |
-| **2** | **** | **S24CSC011** |  (S24CSC011) |
+| **2** | **Zuhaib Rasool** | **S24CSC018** | Zuhaib Rasool (S24CSC018) |
 
 ---
 
@@ -103,7 +103,7 @@ There is no affordable, open-source, personalized, privacy-first software system
 3. Oura Health: *Oura Cloud API Documentation*, [https://cloud.ouraring.com/docs/](https://cloud.ouraring.com/docs/).
 4. Google Health / Fitbit Web API: [https://dev.fitbit.com/build/reference/web-api/](https://dev.fitbit.com/build/reference/web-api/).
 5. WHOOP Developer Platform: [https://developer.whoop.com/](https://developer.whoop.com/).
-6. Course Project Proposal: *Digital Twin for Personal Health*, Muntasha Samoo & , October 16, 2026.
+6. Course Project Proposal: *Digital Twin for Personal Health*, Muntasha Samoo & Zuhaib Rasool, October 16, 2026.
 7. Requirements Specification: *Digital Twin for Personal Health*, Software Engineering Course Project, November 2026.
 
 ---

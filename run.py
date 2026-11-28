@@ -1,7 +1,7 @@
 """
 One-Command Project Launcher for Digital Twin for Personal Health.
 Course: Software Engineering Course Project (PEF26)
-Group: Muntasha Samoo (S24CSC011)
+Group: Muntasha Samoo (S24CSC011) & Zuhaib Rasool (S24CSC018)
 
 Usage:
     python run.py
@@ -15,12 +15,22 @@ from app.database.db import init_db, seed_demo_data
 def main():
     print("=" * 75)
     print(" DIGITAL TWIN FOR PERSONAL HEALTH - COURSE PROJECT PEF26")
-    print(" Group: Muntasha Samoo (S24CSC011)")
+    print(" Group: Muntasha Samoo (S24CSC011) & Zuhaib Rasool (S24CSC018)")
     print("=" * 75)
 
     print("\n[1/3] Initializing Database & Seeding 30-Day Biometric Baseline...")
     init_db()
     seed_demo_data()
+    # Ensure all demo accounts are unlocked and active on startup
+    import sqlite3
+    from app.config import settings
+    try:
+        conn = sqlite3.connect(settings.DB_PATH)
+        conn.execute("UPDATE users SET failed_login_count = 0, lockout_until = NULL, is_active = 1 WHERE role IN ('user', 'doctor', 'admin')")
+        conn.commit()
+        conn.close()
+    except Exception:
+        pass
     print("      -> SQLite Database initialized with WAL mode & AES-256 encryption.")
     print("      -> Seeded demo patient (30 days of data), doctor, and admin accounts.")
 

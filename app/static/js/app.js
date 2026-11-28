@@ -175,7 +175,7 @@ function handleLogout() {
 // ----------------- Tab Navigation ----------------- //
 
 function switchTab(tabId) {
-  const tabs = ['dashboard', 'trends', 'forecast', 'wearables', 'alerts', 'doctor', 'admin', 'settings'];
+  const tabs = ['dashboard', 'trends', 'forecast', 'wearables', 'alerts', 'doctor', 'admin', 'settings', 'diagrams'];
   tabs.forEach(t => {
     const view = document.getElementById(`view-${t}`);
     const btn = document.getElementById(`tabBtn-${t}`);

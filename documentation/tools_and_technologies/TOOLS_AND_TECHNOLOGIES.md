@@ -4,7 +4,7 @@
 **Course:** Software Engineering Course Project  
 **Student Group:**
 * **Muntasha Samoo** (Student ID: `S24CSC011`)
-* **** (Student ID: `S24CSC011`)  
+* **Zuhaib Rasool** (Student ID: `S24CSC018`)  
 **Date:** November 2026  
 
 ---

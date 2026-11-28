@@ -7,7 +7,7 @@ Course: Software Engineering Course Project
 Project Title: Digital Twin for Personal Health
 Group Members:
   - Muntasha Samoo (Student ID: S24CSC011)
-  -  (Student ID: S24CSC011)
+  - Zuhaib Rasool (Student ID: S24CSC018)
 Date: November 2026
 
 --------------------------------------------------------------------------------

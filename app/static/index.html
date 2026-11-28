@@ -25,7 +25,7 @@
         </div>
         <div>
           <h1 class="text-lg font-bold text-slate-900 leading-tight">Digital Twin for Personal Health</h1>
-          <p class="text-xs text-slate-500">Group: Muntasha Samoo (S24CSC011)</p>
+          <p class="text-xs text-slate-500">Group: Muntasha Samoo (S24CSC011) & Zuhaib Rasool (S24CSC018)</p>
         </div>
       </div>
 
@@ -82,6 +82,9 @@
       </button>
       <button onclick="switchTab('admin')" id="tabBtn-admin" class="tab-btn hidden px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-purple-600 hover:text-purple-900 flex items-center space-x-1.5">
         <i class="fa-solid fa-shield-halved"></i><span>Admin Console</span>
+      </button>
+      <button onclick="switchTab('diagrams')" id="tabBtn-diagrams" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
+        <i class="fa-solid fa-sitemap"></i><span>System Diagrams</span>
       </button>
       <button onclick="switchTab('settings')" id="tabBtn-settings" class="tab-btn px-4 py-2.5 text-xs font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5">
         <i class="fa-solid fa-gear"></i><span>Settings & Privacy</span>
@@ -572,12 +575,97 @@
       </div>
     </div>
 
+    <!-- 9. SYSTEM ARCHITECTURE & UML DIAGRAMS GALLERY VIEW -->
+    <div id="view-diagrams" class="hidden space-y-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">System Architecture & UML Diagrams Gallery</h2>
+          <p class="text-xs text-slate-500">Official architectural diagrams for Digital Twin for Personal Health.</p>
+        </div>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">SRS Deliverable 2</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Diagram 1 -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-sm font-bold text-slate-800">1. Layered System Architecture</h3>
+            <a href="/static/diagrams/architecture_diagram.png" target="_blank" class="text-xs text-blue-600 hover:underline"><i class="fa-solid fa-up-right-from-square"></i> Open High-Res</a>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Multi-tier architecture showing Presentation, API Gateway, ML Pipeline, and Storage.</p>
+          <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="/static/diagrams/architecture_diagram.png" alt="Architecture Diagram" class="w-full h-auto cursor-pointer" onclick="window.open(this.src)">
+          </div>
+        </div>
+
+        <!-- Diagram 2 -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-sm font-bold text-slate-800">2. UML Use Case Diagram</h3>
+            <a href="/static/diagrams/use_case_diagram.png" target="_blank" class="text-xs text-blue-600 hover:underline"><i class="fa-solid fa-up-right-from-square"></i> Open High-Res</a>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Actor interactions across Patient, Doctor, Administrator, and Wearables API.</p>
+          <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="/static/diagrams/use_case_diagram.png" alt="Use Case Diagram" class="w-full h-auto cursor-pointer" onclick="window.open(this.src)">
+          </div>
+        </div>
+
+        <!-- Diagram 3 -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-sm font-bold text-slate-800">3. Entity-Relationship Diagram (ERD)</h3>
+            <a href="/static/diagrams/erd_diagram.png" target="_blank" class="text-xs text-blue-600 hover:underline"><i class="fa-solid fa-up-right-from-square"></i> Open High-Res</a>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Relational schema showing Users, Consents, Wearables, Metrics, Baselines, and Alerts.</p>
+          <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="/static/diagrams/erd_diagram.png" alt="ERD Diagram" class="w-full h-auto cursor-pointer" onclick="window.open(this.src)">
+          </div>
+        </div>
+
+        <!-- Diagram 4 -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-sm font-bold text-slate-800">4. End-to-End Sequence Diagram</h3>
+            <a href="/static/diagrams/sequence_diagram.png" target="_blank" class="text-xs text-blue-600 hover:underline"><i class="fa-solid fa-up-right-from-square"></i> Open High-Res</a>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Telemetry ingestion, data cleaning, baseline learning, and anomaly alerting sequence.</p>
+          <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="/static/diagrams/sequence_diagram.png" alt="Sequence Diagram" class="w-full h-auto cursor-pointer" onclick="window.open(this.src)">
+          </div>
+        </div>
+
+        <!-- Diagram 5 -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-sm font-bold text-slate-800">5. Data Flow Diagram (DFD Level 1)</h3>
+            <a href="/static/diagrams/data_flow_diagram.png" target="_blank" class="text-xs text-blue-600 hover:underline"><i class="fa-solid fa-up-right-from-square"></i> Open High-Res</a>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Information flows across Ingestion, Cleaning, Baselines, and Predictive Forecasting.</p>
+          <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="/static/diagrams/data_flow_diagram.png" alt="Data Flow Diagram" class="w-full h-auto cursor-pointer" onclick="window.open(this.src)">
+          </div>
+        </div>
+
+        <!-- Diagram 6 -->
+        <div class="card p-5">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-sm font-bold text-slate-800">6. Digital Twin State Machine</h3>
+            <a href="/static/diagrams/state_machine_diagram.png" target="_blank" class="text-xs text-blue-600 hover:underline"><i class="fa-solid fa-up-right-from-square"></i> Open High-Res</a>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">Lifecycle states from Uninitialized through 14-Day Calibration to Active Twin.</p>
+          <div class="rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+            <img src="/static/diagrams/state_machine_diagram.png" alt="State Machine Diagram" class="w-full h-auto cursor-pointer" onclick="window.open(this.src)">
+          </div>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
     <p>Software Engineering Course Project &copy; 2026. PEF26 - Digital Twin for Personal Health.</p>
-    <p class="mt-0.5">Submitted by Muntasha Samoo (S24CSC011)</p>
+    <p class="mt-0.5">Submitted by Muntasha Samoo (S24CSC011) & Zuhaib Rasool (S24CSC018)</p>
   </footer>
 
   <!-- AUTHENTICATION MODAL (Register / Login / Demo Switcher) -->

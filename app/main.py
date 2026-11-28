@@ -1,7 +1,7 @@
 """
 FastAPI Main Application Entry Point for Digital Twin for Personal Health.
 Course: Software Engineering Course Project (PEF26)
-Group: Muntasha Samoo (S24CSC011)
+Group: Muntasha Samoo (S24CSC011) & Zuhaib Rasool (S24CSC018)
 """
 import os
 from contextlib import asynccontextmanager

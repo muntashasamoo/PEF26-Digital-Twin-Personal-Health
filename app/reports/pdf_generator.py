@@ -112,7 +112,7 @@ def generate_health_summary_pdf(user_id: int) -> bytes:
     # Title & Header
     story.append(Paragraph("DIGITAL TWIN FOR PERSONAL HEALTH", title_style))
     story.append(Paragraph(
-        "Software Engineering Course Project (PEF26) | Group: Muntasha Samoo (S24CSC011)",
+        "Software Engineering Course Project (PEF26) | Group: Muntasha Samoo (S24CSC011) & Zuhaib Rasool (S24CSC018)",
         subtitle_style
     ))
     story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#2563EB'), spaceAfter=10))

@@ -1,8 +1,7 @@
 # Core Web & Runtime Dependencies for Digital Twin for Personal Health
 # Python 3.11+ / 3.12+ (Pinned for Vercel serverless compatibility)
 fastapi==0.115.6
-pydantic[email]==2.10.4
-email-validator>=2.1.0
+pydantic==2.10.4
 uvicorn==0.32.1
 pycryptodomex==3.21.0
 reportlab==4.2.5

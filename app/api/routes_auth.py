@@ -6,10 +6,11 @@ Satisfies:
 - NFR-03: 15-minute account lockout after 5 consecutive failed login attempts; salted hashes.
 - FR-14: Delete account and all health data with password confirmation; subsequent login denied.
 """
+import re
 from datetime import datetime, timedelta
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from app.config import settings
 from app.database.crypto import hash_password, verify_password, create_access_token
 from app.database.db import get_connection
@@ -19,12 +20,12 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 class RegisterRequest(BaseModel):
     name: str
-    email: EmailStr
+    email: str
     password: str
     role: Optional[str] = "user"  # 'user', 'doctor'
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str
     password: str
 
 class DeleteAccountRequest(BaseModel):
@@ -32,6 +33,11 @@ class DeleteAccountRequest(BaseModel):
 
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 def register(req: RegisterRequest):
+    if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", req.email.strip()):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid email address format."
+        )
     # US-01 Acceptance Criteria: Password at least 8 characters
     if len(req.password) < 8:
         raise HTTPException(

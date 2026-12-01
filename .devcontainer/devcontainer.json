@@ -1,0 +1,13 @@
+{
+  "name": "PEF26 Digital Twin for Personal Health",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install -r requirements.txt",
+  "postAttachCommand": "python -m uvicorn app.main:app --host 0.0.0.0 --port 8000",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Digital Twin Web App",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}

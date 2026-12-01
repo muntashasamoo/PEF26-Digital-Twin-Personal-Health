@@ -16,6 +16,20 @@
 
 ---
 
+## 🌐 Live Demo & One-Click Cloud Launch (100% Free)
+
+Anyone with this GitHub repository link can run or deploy the live web application for free in their browser:
+
+- **Option 1 — Instant Browser Demo (GitHub Codespaces):**  
+  [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/muntashasamoo/PEF26-Digital-Twin-Personal-Health)  
+  *(Click the badge above → **Create codespace** → dependencies install and the app opens automatically on port `8000`.)*
+
+- **Option 2 — Free Public URL (Render.com Free Tier):**  
+  [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/muntashasamoo/PEF26-Digital-Twin-Personal-Health)  
+  *(Uses `render.yaml` to deploy `app.main:app` with zero configuration and no paid plan required.)*
+
+---
+
 ## 📋 Table of Contents
 * [1. Project Overview & Market Gap](#1-project-overview--market-gap)
 * [2. Deliverables Summary Checklist](#2-deliverables-summary-checklist)

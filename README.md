@@ -173,9 +173,10 @@ The system includes a **one-command runner** (`run.py`) that initializes the SQL
 ### Prerequisites
 * Python 3.11 or higher installed on your computer.
 
-### Step 1: Clone or Navigate to Repository
-```powershell
-cd c:\Users\Nomam\Desktop\SE-PROJECT
+### Step 1: Clone the Repository
+```bash
+git clone https://github.com/muntashasamoo/PEF26-Digital-Twin-Personal-Health.git
+cd PEF26-Digital-Twin-Personal-Health
 ```
 
 ### Step 2: Install Required Dependencies

@@ -1,0 +1,13 @@
+documentation/
+tests/
+*.zip
+*.pptx
+*.docx
+*.db
+*.db-wal
+*.db-shm
+generate_*.py
+create_submission_zip.py
+test_plot.png
+.pytest_cache/
+__pycache__/

@@ -1,4 +1,5 @@
 import os
+import tempfile
 from dataclasses import dataclass
 
 @dataclass
@@ -17,8 +18,12 @@ class Settings:
     # Security & NFR-02: AES-256 field encryption key (32 bytes)
     FIELD_ENCRYPTION_KEY: bytes = os.getenv("FIELD_ENCRYPTION_KEY", "0123456789abcdef0123456789abcdef").encode("utf-8")[:32]
     
-    # Database path
-    DB_PATH: str = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "digital_twin.db")
+    # Database path (uses system temp dir on read-only serverless platforms like Vercel)
+    DB_PATH: str = (
+        os.path.join(tempfile.gettempdir(), "digital_twin.db")
+        if os.getenv("VERCEL")
+        else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "digital_twin.db")
+    )
     
     # Machine Learning & Baseline Rules (FR-06, FR-11)
     MIN_BASELINE_DAYS: int = 14

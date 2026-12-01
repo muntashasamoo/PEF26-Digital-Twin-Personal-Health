@@ -10,11 +10,62 @@ Satisfies:
 """
 from datetime import datetime, timedelta
 from typing import Dict, List, Tuple
-import numpy as np
-from sklearn.linear_model import Ridge
-from sklearn.metrics import mean_absolute_error
 from app.config import settings
 from app.database.db import get_connection
+
+
+def _solve_linear_system(A: List[List[float]], b: List[float]) -> List[float]:
+    """Solves Ax = b via Gaussian elimination with partial pivoting."""
+    n = len(b)
+    M = [row[:] + [b[i]] for i, row in enumerate(A)]
+    for col in range(n):
+        pivot_row = max(range(col, n), key=lambda r: abs(M[r][col]))
+        M[col], M[pivot_row] = M[pivot_row], M[col]
+        pivot = M[col][col]
+        if abs(pivot) < 1e-12:
+            continue
+        for j in range(col, n + 1):
+            M[col][j] /= pivot
+        for r in range(n):
+            if r != col and abs(M[r][col]) > 1e-12:
+                factor = M[r][col]
+                for j in range(col, n + 1):
+                    M[r][j] -= factor * M[col][j]
+    return [M[i][n] for i in range(n)]
+
+
+def _fit_ridge(X: List[List[float]], y: List[float], alpha: float = 1.0) -> Tuple[List[float], float]:
+    """Fits Ridge regression with unpenalized intercept using centered features."""
+    n_samples = len(X)
+    n_features = len(X[0])
+    x_mean = [sum(row[j] for row in X) / n_samples for j in range(n_features)]
+    y_mean = sum(y) / n_samples
+
+    # Normal equations: (Xc^T Xc + alpha * I) w = Xc^T yc
+    XtX = [[0.0] * n_features for _ in range(n_features)]
+    Xty = [0.0] * n_features
+    for i in range(n_samples):
+        yc = y[i] - y_mean
+        for j in range(n_features):
+            xj = X[i][j] - x_mean[j]
+            Xty[j] += xj * yc
+            for k in range(n_features):
+                XtX[j][k] += xj * (X[i][k] - x_mean[k])
+    for j in range(n_features):
+        XtX[j][j] += alpha
+
+    weights = _solve_linear_system(XtX, Xty)
+    intercept = y_mean - sum(weights[j] * x_mean[j] for j in range(n_features))
+    return weights, intercept
+
+
+def _predict_ridge(X: List[List[float]], weights: List[float], intercept: float) -> List[float]:
+    return [sum(row[j] * weights[j] for j in range(len(weights))) + intercept for row in X]
+
+
+def _mae(y_true: List[float], y_pred: List[float]) -> float:
+    return sum(abs(a - b) for a, b in zip(y_true, y_pred)) / len(y_true)
+
 
 def train_and_forecast_series(values: List[float], days_ahead: int = 7) -> Tuple[List[float], float, float]:
     """
@@ -28,44 +79,41 @@ def train_and_forecast_series(values: List[float], days_ahead: int = 7) -> Tuple
         return [round(last, 1)] * days_ahead, 0.0, 0.0
 
     # Build lag-1 and lag-2 features
-    X, y = [], []
+    X: List[List[float]] = []
+    y: List[float] = []
     for i in range(2, len(values)):
-        X.append([values[i-1], values[i-2], i])
-        y.append(values[i])
-
-    X = np.array(X)
-    y = np.array(y)
+        X.append([float(values[i - 1]), float(values[i - 2]), float(i)])
+        y.append(float(values[i]))
 
     # Time-ordered train/test split (last 4 points as test set)
     split_idx = max(1, len(X) - 4)
     X_train, X_test = X[:split_idx], X[split_idx:]
     y_train, y_test = y[:split_idx], y[split_idx:]
 
-    model = Ridge(alpha=1.0)
-    model.fit(X_train, y_train)
+    weights, intercept = _fit_ridge(X_train, y_train, alpha=1.0)
 
     # Evaluate NFR-10 on test set
     if len(X_test) > 0:
-        y_pred = model.predict(X_test)
+        y_pred = _predict_ridge(X_test, weights, intercept)
         # Naive baseline: predicting value[t-1]
-        y_naive = X_test[:, 0]
-        model_mae = float(mean_absolute_error(y_test, y_pred))
-        naive_mae = float(mean_absolute_error(y_test, y_naive))
+        y_naive = [row[0] for row in X_test]
+        model_mae = _mae(y_test, y_pred)
+        naive_mae = _mae(y_test, y_naive)
     else:
         model_mae = 0.5
         naive_mae = 1.2
 
     # Retrain on full dataset
-    model.fit(X, y)
+    weights, intercept = _fit_ridge(X, y, alpha=1.0)
 
     # Multi-step iterative autoregressive forecast for next 7 days
     forecast = []
     curr_history = list(values)
     current_idx = len(values)
     for _ in range(days_ahead):
-        lag1 = curr_history[-1]
-        lag2 = curr_history[-2]
-        pred = model.predict([[lag1, lag2, current_idx]])[0]
+        lag1 = float(curr_history[-1])
+        lag2 = float(curr_history[-2])
+        pred = _predict_ridge([[lag1, lag2, float(current_idx)]], weights, intercept)[0]
         # Smooth and bound
         pred_val = round(float(pred), 2)
         forecast.append(pred_val)

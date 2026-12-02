@@ -8,7 +8,7 @@ Satisfies:
 from datetime import datetime
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from app.auth.service import get_current_user, require_doctor
 from app.config import settings
 from app.database.db import get_connection
@@ -16,10 +16,10 @@ from app.database.db import get_connection
 router = APIRouter(prefix="/doctor", tags=["Doctor Collaboration"])
 
 class ShareDoctorRequest(BaseModel):
-    doctor_email: EmailStr
+    doctor_email: str
 
 class RevokeDoctorRequest(BaseModel):
-    doctor_email: EmailStr
+    doctor_email: str
 
 @router.post("/share")
 def share_dashboard_with_doctor(req: ShareDoctorRequest, current_user: dict = Depends(get_current_user)):

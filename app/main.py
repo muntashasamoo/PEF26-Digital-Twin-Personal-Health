@@ -29,6 +29,11 @@ async def lifespan(app: FastAPI):
     print("Database initialized and demo data seeded successfully!")
     yield
 
+# Ensure DB is initialized even on serverless runtimes that skip ASGI lifespan
+if os.getenv("VERCEL"):
+    init_db()
+    seed_demo_data()
+
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,

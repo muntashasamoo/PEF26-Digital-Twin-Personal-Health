@@ -13,7 +13,11 @@ def get_connection() -> sqlite3.Connection:
     """Returns an active SQLite connection with WAL mode and row factory enabled."""
     conn = sqlite3.connect(settings.DB_PATH, timeout=30.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode = WAL;")
+    if not os.getenv("VERCEL"):
+        try:
+            conn.execute("PRAGMA journal_mode = WAL;")
+        except sqlite3.Error:
+            pass
     conn.execute("PRAGMA busy_timeout = 10000;")
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn

@@ -56,7 +56,21 @@ function showAuthenticatedUI() {
   const roleBadge = document.getElementById('userRoleBadge');
   roleBadge.textContent = currentUser.role.toUpperCase();
 
-  // Show/Hide Role-Specific Tabs
+  // Show/Hide Role-Specific Tabs so User, Doctor, and Admin each have distinct views
+  const patientOnlyTabs = ['dashboard', 'trends', 'forecast', 'wearables', 'alerts'];
+  patientOnlyTabs.forEach(t => {
+    const btn = document.getElementById(`tabBtn-${t}`);
+    if (!btn) return;
+    if (currentUser.role === 'user') btn.classList.remove('hidden');
+    else btn.classList.add('hidden');
+  });
+
+  const doctorTab = document.getElementById('tabBtn-doctor');
+  if (doctorTab) {
+    if (currentUser.role === 'admin') doctorTab.classList.add('hidden');
+    else doctorTab.classList.remove('hidden');
+  }
+
   const adminTab = document.getElementById('tabBtn-admin');
   if (currentUser.role === 'admin') {
     adminTab.classList.remove('hidden');
@@ -74,9 +88,15 @@ function showAuthenticatedUI() {
     patSection.classList.remove('hidden');
   }
 
-  // Load Dashboard Data
-  switchTab('dashboard');
-  loadUnreadAlertsCount();
+  // Land on the role-appropriate screen
+  if (currentUser.role === 'admin') {
+    switchTab('admin');
+  } else if (currentUser.role === 'doctor') {
+    switchTab('doctor');
+  } else {
+    switchTab('dashboard');
+    loadUnreadAlertsCount();
+  }
 }
 
 function showLoggedOutUI() {
@@ -399,6 +419,37 @@ async function loadWearables() {
       icon.innerHTML = '<i class="fa-solid fa-link-slash text-slate-400"></i>';
       btnDisc.classList.add('hidden');
     }
+
+    const dateInput = document.getElementById('manualDate');
+    if (dateInput && !dateInput.value) {
+      dateInput.value = new Date().toISOString().slice(0, 10);
+    }
+    await loadManualEntries();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function loadManualEntries() {
+  try {
+    const data = await apiCall('/wearables/entries');
+    const tbody = document.getElementById('manualEntriesTableBody');
+    if (!tbody) return;
+    const entries = data.entries || [];
+    if (entries.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="py-3 text-center text-slate-400">No entries logged yet. Enter your daily metrics above!</td></tr>';
+      return;
+    }
+    tbody.innerHTML = entries.map(row => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-2 px-2 font-semibold text-slate-800">${row.date_str}</td>
+        <td class="py-2 px-2">${row.steps !== null ? row.steps.toLocaleString() : '--'}</td>
+        <td class="py-2 px-2">${row.heart_rate !== null ? row.heart_rate + ' bpm' : '--'}</td>
+        <td class="py-2 px-2">${row.resting_heart_rate !== null ? row.resting_heart_rate + ' bpm' : '--'}</td>
+        <td class="py-2 px-2">${row.sleep_duration !== null ? row.sleep_duration + ' hrs' : '--'}</td>
+        <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Saved & Encrypted</span></td>
+      </tr>
+    `).join('');
   } catch (err) {
     console.error(err);
   }
@@ -471,6 +522,7 @@ async function submitManualHealthEntry(e) {
     msgEl.textContent = `${res.message} (Anomalies flagged: ${res.anomalies_flagged})`;
     msgEl.className = 'text-xs mt-3 font-semibold text-emerald-600';
     msgEl.classList.remove('hidden');
+    await loadManualEntries();
     loadDashboard();
     loadUnreadAlertsCount();
   } catch (err) {
@@ -642,7 +694,43 @@ async function revokeDoctorShare(email) {
 async function viewPatientTwinReadOnly(patientId) {
   try {
     const twin = await apiCall(`/doctor/patient/${patientId}/twin`);
-    alert(`[DOCTOR READ-ONLY TWIN VIEW]\nPatient: ${twin.patient.name}\nResting HR: ${twin.recent_metrics[0]?.resting_heart_rate || 'N/A'} bpm\n7-Day Projected Risk: ${twin.forecast.risk_level}\n\nPer US-12 & NFR-04, this view is strictly read-only and no data can be modified.`);
+    const card = document.getElementById('doctorSelectedTwinCard');
+    const latest = (twin.recent_metrics && twin.recent_metrics[0]) || {};
+    const risk = (twin.forecast && twin.forecast.risk_level) || 'Calibrating';
+    const rowsHtml = (twin.recent_metrics || []).slice(0, 7).map(m => `
+      <tr class="border-b border-slate-100">
+        <td class="py-1.5 px-2 font-medium text-slate-700">${m.date_str}</td>
+        <td class="py-1.5 px-2">${m.steps !== null ? m.steps.toLocaleString() : '--'}</td>
+        <td class="py-1.5 px-2">${m.heart_rate !== null ? m.heart_rate + ' bpm' : '--'}</td>
+        <td class="py-1.5 px-2">${m.resting_heart_rate !== null ? m.resting_heart_rate + ' bpm' : '--'}</td>
+        <td class="py-1.5 px-2">${m.sleep_duration !== null ? m.sleep_duration + ' hrs' : '--'}</td>
+      </tr>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Patient Digital Twin: ${twin.patient.name}</h4>
+            <p class="text-xs text-slate-500">${twin.patient.email} • Strictly Read-Only Clinical View (US-12, NFR-04)</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">7-Day Risk: ${risk}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="bg-white p-3 rounded-lg border border-slate-200"><div class="text-slate-400">Latest Heart Rate</div><div class="text-base font-bold text-slate-900">${latest.heart_rate ?? '--'} bpm</div></div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200"><div class="text-slate-400">Resting HR</div><div class="text-base font-bold text-slate-900">${latest.resting_heart_rate ?? '--'} bpm</div></div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200"><div class="text-slate-400">Sleep Duration</div><div class="text-base font-bold text-slate-900">${latest.sleep_duration ?? '--'} hrs</div></div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200"><div class="text-slate-400">Daily Steps</div><div class="text-base font-bold text-slate-900">${latest.steps != null ? latest.steps.toLocaleString() : '--'}</div></div>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-lg border border-slate-200">
+          <table class="w-full text-left text-xs">
+            <thead><tr class="border-b border-slate-200 text-slate-500"><th class="py-2 px-2">Date</th><th class="py-2 px-2">Steps</th><th class="py-2 px-2">Heart Rate</th><th class="py-2 px-2">Resting HR</th><th class="py-2 px-2">Sleep</th></tr></thead>
+            <tbody>${rowsHtml || '<tr><td colspan="5" class="py-3 text-center text-slate-400">No metrics recorded yet.</td></tr>'}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+    card.classList.remove('hidden');
   } catch (err) {
     alert(err.message);
   }

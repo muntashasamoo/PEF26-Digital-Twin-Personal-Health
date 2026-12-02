@@ -106,3 +106,19 @@ def log_manual_health_data(req: ManualEntryRequest, current_user: dict = Depends
     if not res.get("success"):
         raise HTTPException(status_code=400, detail=res.get("error"))
     return res
+
+@router.get("/entries")
+def get_logged_health_entries(current_user: dict = Depends(get_current_user)):
+    """Returns the user's recent logged health entries (manual or synced), newest first."""
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("""
+    SELECT date_str, heart_rate, resting_heart_rate, sleep_duration, steps, is_cleaned, is_missing
+    FROM health_metrics
+    WHERE user_id = ?
+    ORDER BY date_str DESC
+    LIMIT 15
+    """, (current_user["id"],))
+    rows = [dict(r) for r in cursor.fetchall()]
+    conn.close()
+    return {"entries": rows}

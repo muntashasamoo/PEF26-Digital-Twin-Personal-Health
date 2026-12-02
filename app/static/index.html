@@ -488,6 +488,31 @@
           </div>
         </form>
         <p id="manualEntryMsg" class="hidden text-xs mt-3 font-medium"></p>
+
+        <!-- Logged Entries History Table -->
+        <div class="mt-6 border-t border-slate-100 pt-4">
+          <div class="flex justify-between items-center mb-2">
+            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Your Logged Health Entries (Newest First)</h4>
+            <button type="button" onclick="switchTab('dashboard')" class="text-xs font-semibold text-blue-600 hover:underline">View on Dashboard →</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-2 px-2">Date</th>
+                  <th class="py-2 px-2">Steps</th>
+                  <th class="py-2 px-2">Heart Rate</th>
+                  <th class="py-2 px-2">Resting HR</th>
+                  <th class="py-2 px-2">Sleep (hrs)</th>
+                  <th class="py-2 px-2">Status</th>
+                </tr>
+              </thead>
+              <tbody id="manualEntriesTableBody" class="divide-y divide-slate-100">
+                <tr><td colspan="6" class="py-3 text-center text-slate-400">No entries logged yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -544,6 +569,9 @@
         <h3 class="text-sm font-bold text-slate-800 mb-3">Patients Who Have Shared Access With You:</h3>
         <div id="doctorPatientList" class="space-y-3">
           <!-- Dynamically populated -->
+        </div>
+        <div id="doctorSelectedTwinCard" class="hidden mt-5 border-t border-slate-200 pt-4">
+          <!-- Selected patient read-only twin summary -->
         </div>
       </div>
     </div>

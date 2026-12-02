@@ -336,13 +336,21 @@ async function loadTrends(period) {
 
 async function loadForecast() {
   try {
-    const data = await apiCall('/twin/forecast');
-    if (!data.is_ready) {
-      alert(data.message);
+    const raw = await apiCall('/twin/forecast');
+    const data = raw.is_ready ? raw : raw.preliminary_analysis;
+    if (!data) {
+      document.getElementById('forecastConfidenceBadge').textContent = '0/14 Days';
+      document.getElementById('forecastRiskText').textContent = 'NO DATA YET';
+      document.getElementById('forecastScorePill').textContent = 'Log at least 1 entry';
+      document.getElementById('forecastAdviceText').textContent = 'Go to Wearables & Sync → Manual Daily Health Entry to enter your readings and see instant predictive analysis.';
+      document.getElementById('contributingFactorsList').innerHTML = '<li>No readings logged for this account yet.</li>';
+      document.getElementById('forecastTableBody').innerHTML = '<tr><td colspan="4" class="py-4 text-center text-slate-400">Enter your first daily reading to generate your personal prediction.</td></tr>';
       return;
     }
 
-    document.getElementById('forecastConfidenceBadge').textContent = `Confidence: ${data.confidence_score}`;
+    document.getElementById('forecastConfidenceBadge').textContent = data.is_preliminary
+      ? `Preliminary: ${data.confidence_score}`
+      : `Confidence: ${data.confidence_score}`;
     const riskText = document.getElementById('forecastRiskText');
     const riskCard = document.getElementById('riskLevelCard');
     const scorePill = document.getElementById('forecastScorePill');

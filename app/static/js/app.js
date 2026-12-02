@@ -199,22 +199,30 @@ function switchTab(tabId) {
   tabs.forEach(t => {
     const view = document.getElementById(`view-${t}`);
     const btn = document.getElementById(`tabBtn-${t}`);
-    if (view) view.classList.add('hidden');
+    if (view) {
+      view.classList.add('hidden');
+      view.classList.remove('view-animate');
+    }
     if (btn) {
-      btn.classList.remove('border-blue-600', 'text-blue-600', 'border-purple-600', 'text-purple-600');
-      btn.classList.add('border-transparent', 'text-slate-600');
+      btn.classList.remove('active-tab', 'active-admin', 'font-semibold');
+      btn.classList.add('font-medium');
     }
   });
 
   const activeView = document.getElementById(`view-${tabId}`);
   const activeBtn = document.getElementById(`tabBtn-${tabId}`);
-  if (activeView) activeView.classList.remove('hidden');
+  if (activeView) {
+    activeView.classList.remove('hidden');
+    void activeView.offsetWidth; // trigger smooth CSS reflow
+    activeView.classList.add('view-animate');
+  }
   if (activeBtn) {
-    activeBtn.classList.remove('border-transparent', 'text-slate-600');
+    activeBtn.classList.remove('font-medium');
+    activeBtn.classList.add('font-semibold');
     if (tabId === 'admin') {
-      activeBtn.classList.add('border-purple-600', 'text-purple-600');
+      activeBtn.classList.add('active-admin');
     } else {
-      activeBtn.classList.add('border-blue-600', 'text-blue-600');
+      activeBtn.classList.add('active-tab');
     }
   }
 
@@ -438,19 +446,14 @@ async function loadWearables() {
   }
 }
 
-let manualHrChartInst = null;
-let manualSleepStepsChartInst = null;
-
 async function loadManualEntries() {
   try {
     const data = await apiCall('/wearables/entries');
     const tbody = document.getElementById('manualEntriesTableBody');
-    const chartsBox = document.getElementById('manualEntriesChartsBox');
     if (!tbody) return;
     const entries = data.entries || [];
     if (entries.length === 0) {
       tbody.innerHTML = '<tr><td colspan="6" class="py-3 text-center text-slate-400">No entries logged yet. Enter your daily metrics above!</td></tr>';
-      if (chartsBox) chartsBox.classList.add('hidden');
       return;
     }
     tbody.innerHTML = entries.map(row => `
@@ -463,74 +466,6 @@ async function loadManualEntries() {
         <td class="py-2 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Saved & Encrypted</span></td>
       </tr>
     `).join('');
-
-    if (chartsBox && typeof Chart !== 'undefined') {
-      chartsBox.classList.remove('hidden');
-      const ordered = [...entries].reverse();
-      const labels = ordered.map(e => e.date_str);
-
-      const hrCtx = document.getElementById('manualHrChart').getContext('2d');
-      if (manualHrChartInst) manualHrChartInst.destroy();
-      manualHrChartInst = new Chart(hrCtx, {
-        type: 'line',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Heart Rate (bpm)',
-              data: ordered.map(e => e.heart_rate),
-              borderColor: '#ef4444',
-              backgroundColor: 'rgba(239,68,68,0.1)',
-              tension: 0.3,
-              spanGaps: true
-            },
-            {
-              label: 'Resting HR (bpm)',
-              data: ordered.map(e => e.resting_heart_rate),
-              borderColor: '#2563eb',
-              backgroundColor: 'rgba(37,99,235,0.1)',
-              tension: 0.3,
-              spanGaps: true
-            }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-
-      const ssCtx = document.getElementById('manualSleepStepsChart').getContext('2d');
-      if (manualSleepStepsChartInst) manualSleepStepsChartInst.destroy();
-      manualSleepStepsChartInst = new Chart(ssCtx, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: 'Daily Steps',
-              data: ordered.map(e => e.steps),
-              backgroundColor: 'rgba(16,185,129,0.7)',
-              yAxisID: 'ySteps'
-            },
-            {
-              label: 'Sleep (hrs)',
-              data: ordered.map(e => e.sleep_duration),
-              type: 'line',
-              borderColor: '#8b5cf6',
-              backgroundColor: 'rgba(139,92,246,0.15)',
-              tension: 0.3,
-              yAxisID: 'ySleep'
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            ySteps: { type: 'linear', position: 'left', beginAtZero: true },
-            ySleep: { type: 'linear', position: 'right', beginAtZero: true, grid: { drawOnChartArea: false } }
-          }
-        }
-      });
-    }
   } catch (err) {
     console.error(err);
   }

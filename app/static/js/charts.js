@@ -61,9 +61,16 @@ function renderSingleLineChart(canvasId, label, labels, data, unit, colorHex, ba
         legend: {
           display: true,
           position: 'top',
-          labels: { boxWidth: 10, font: { size: 10 } }
+          labels: { boxWidth: 10, font: { size: 11 }, color: '#AEAEB2' }
         },
         tooltip: {
+          backgroundColor: 'rgba(28, 28, 32, 0.92)',
+          titleColor: '#F5F5F7',
+          bodyColor: '#E5E5EA',
+          borderColor: 'rgba(255, 255, 255, 0.14)',
+          borderWidth: 1,
+          padding: 10,
+          cornerRadius: 10,
           callbacks: {
             label: function(context) {
               return `${context.dataset.label}: ${context.parsed.y} ${unit}`;
@@ -74,11 +81,11 @@ function renderSingleLineChart(canvasId, label, labels, data, unit, colorHex, ba
       scales: {
         x: {
           grid: { display: false },
-          ticks: { font: { size: 10 }, maxRotation: 45 }
+          ticks: { font: { size: 10 }, color: '#8E8E93', maxRotation: 45 }
         },
         y: {
-          grid: { color: '#f1f5f9' },
-          ticks: { font: { size: 10 } }
+          grid: { color: 'rgba(255, 255, 255, 0.06)' },
+          ticks: { font: { size: 10 }, color: '#8E8E93' }
         }
       }
     }

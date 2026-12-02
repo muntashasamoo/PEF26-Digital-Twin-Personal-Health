@@ -18,15 +18,14 @@
 
 ## 🌐 Live Demo & One-Click Cloud Launch (100% Free)
 
-Anyone with this GitHub repository link can run or deploy the live web application for free in their browser:
+Anyone with this GitHub repository link can open the **live working application** directly in their browser (24/7, no installation needed):
 
-- **Option 1 — Instant Browser Demo (GitHub Codespaces):**  
+- **Live Web App (Vercel):** https://dtpai.vercel.app
+- **Live API Docs (Swagger):** https://dtpai.vercel.app/docs
+
+- **Instant Browser IDE (GitHub Codespaces):**  
   [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/muntashasamoo/PEF26-Digital-Twin-Personal-Health)  
   *(Click the badge above → **Create codespace** → dependencies install and the app opens automatically on port `8000`.)*
-
-- **Option 2 — Free Public URL (Render.com Free Tier):**  
-  [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/muntashasamoo/PEF26-Digital-Twin-Personal-Health)  
-  *(Uses `render.yaml` to deploy `app.main:app` with zero configuration and no paid plan required.)*
 
 ---
 

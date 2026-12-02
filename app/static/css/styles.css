@@ -46,35 +46,47 @@ body.apple-dark {
   border-bottom: 1px solid var(--mi-border);
 }
 
-/* Bottom Floating HyperOS Dock (Desktop & Mobile) */
+/* Bottom Floating HyperOS Dock (Never overflows or scrolls on any screen) */
 .mi-bottom-dock {
   position: fixed;
-  bottom: calc(14px + env(safe-area-inset-bottom));
+  bottom: calc(12px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 50;
-  max-width: calc(100vw - 24px);
+  width: max-content;
+  max-width: calc(100vw - 16px);
   background: var(--mi-dock);
   backdrop-filter: blur(28px) saturate(180%);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 9999px;
-  padding: 6px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+}
+
+.mi-bottom-dock.hidden {
+  display: none !important;
 }
 
 .dock-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
-  min-height: 40px;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  min-height: 38px;
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 500;
   color: #9ca3af;
   white-space: nowrap;
-  transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 1;
+  min-width: 0;
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .dock-btn:hover {
@@ -83,7 +95,7 @@ body.apple-dark {
 }
 
 .dock-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 .dock-btn.active-tab {
@@ -100,17 +112,17 @@ body.apple-dark {
   box-shadow: 0 6px 20px rgba(139, 92, 246, 0.32);
 }
 
-@media (max-width: 639px) {
+@media (max-width: 900px) {
+  .mi-bottom-dock {
+    width: calc(100vw - 16px);
+    justify-content: space-between;
+  }
   .dock-btn {
-    padding: 8px 11px;
-    font-size: 11px;
+    flex: 1 1 0;
+    padding: 8px 4px;
   }
   .dock-btn span {
     display: none;
-  }
-  .dock-btn.active-tab span,
-  .dock-btn.active-admin span {
-    display: inline;
   }
 }
 

@@ -1,221 +1,251 @@
-/* Apple Inc. Inspired Fluid Glassmorphism & Charcoal Black Theme */
+/* Apple Inc. iOS 18 / macOS Sequoia Charcoal Glass Design System */
 :root {
-  --apple-charcoal: #0b0b0f;
-  --apple-surface: rgba(28, 28, 32, 0.66);
-  --apple-surface-elevated: rgba(44, 44, 48, 0.72);
-  --apple-glass-border: rgba(255, 255, 255, 0.11);
-  --apple-blue: #0a84ff;
-  --apple-indigo: #5e5ce6;
-  --apple-purple: #bf5af2;
-  --apple-mint: #30d158;
-  --apple-amber: #ff9f0a;
-  --apple-coral: #ff375f;
-  --text-primary: #f5f5f7;
-  --text-secondary: #aeaea2;
+  --ios-bg: #000000;
+  --ios-bg-elevated: #0c0c0e;
+  --ios-card: rgba(28, 28, 30, 0.72);
+  --ios-card-hover: rgba(38, 38, 42, 0.82);
+  --ios-hairline: rgba(255, 255, 255, 0.09);
+  --ios-blue: #0a84ff;
+  --ios-indigo: #5e5ce6;
+  --ios-purple: #bf5af2;
+  --ios-green: #30d158;
+  --ios-orange: #ff9f0a;
+  --ios-red: #ff453a;
+  --ios-pink: #ff375f;
+  --ios-label: #f5f5f7;
+  --ios-secondary: #aeaeb2;
+  --ios-tertiary: #636366;
 }
 
 * {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body.apple-dark {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--apple-charcoal);
-  background-image:
-    radial-gradient(circle at 12% 10%, rgba(10, 132, 255, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(191, 90, 242, 0.14) 0%, transparent 40%),
-    radial-gradient(circle at 52% 88%, rgba(48, 209, 88, 0.10) 0%, transparent 45%);
-  background-attachment: fixed;
-  color: var(--text-primary);
-  margin: 0;
-  padding: 0;
+html, body {
+  max-width: 100%;
   overflow-x: hidden;
 }
 
-/* Floating Frosted Glass Navbar */
-.floating-nav {
-  position: sticky;
-  top: 12px;
-  z-index: 40;
-  background: rgba(22, 22, 26, 0.72);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+body.apple-dark {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  background-color: var(--ios-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10, 132, 255, 0.16), transparent),
+    radial-gradient(ellipse 60% 45% at 90% 20%, rgba(94, 92, 230, 0.12), transparent),
+    radial-gradient(ellipse 60% 45% at 10% 85%, rgba(48, 209, 88, 0.08), transparent);
+  background-attachment: fixed;
+  color: var(--ios-label);
+  margin: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 
-/* Pill Navigation Tabs */
+@media (min-width: 768px) {
+  body.apple-dark {
+    padding-bottom: 24px;
+  }
+}
+
+/* Apple Floating Glass Pill Bar */
+.floating-nav {
+  background: rgba(24, 24, 26, 0.72);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* iOS Bottom Tab Bar (Mobile Only) */
+.ios-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(20, 20, 22, 0.82);
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+}
+
+.ios-tab-item {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #8e8e93;
+  border-radius: 12px;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.ios-tab-item.active-ios-tab {
+  color: #0a84ff;
+}
+
+.ios-tab-item:active {
+  transform: scale(0.92);
+}
+
+/* Desktop Segmented Pill Tabs */
 .tab-btn {
   border-radius: 9999px !important;
   border-bottom: none !important;
-  padding: 0.48rem 0.95rem !important;
-  color: #a1a1a6 !important;
-  transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 0.45rem 0.9rem !important;
+  min-height: 36px;
+  color: #98989d !important;
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
 }
 
 .tab-btn:hover {
   color: #f5f5f7 !important;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .tab-btn.active-tab {
   color: #ffffff !important;
-  background: linear-gradient(135deg, rgba(10, 132, 255, 0.32), rgba(94, 92, 230, 0.32));
-  border: 1px solid rgba(10, 132, 255, 0.45);
-  box-shadow: 0 4px 18px rgba(10, 132, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
 }
 
 .tab-btn.active-admin {
   color: #ffffff !important;
-  background: linear-gradient(135deg, rgba(191, 90, 242, 0.32), rgba(94, 92, 230, 0.32));
-  border: 1px solid rgba(191, 90, 242, 0.48);
-  box-shadow: 0 4px 18px rgba(191, 90, 242, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  background: rgba(191, 90, 242, 0.26);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
 }
 
-/* Fluid Glass Cards */
+/* Apple Squircle Glass Cards */
 .card {
-  background: var(--apple-surface) !important;
-  backdrop-filter: blur(24px) saturate(170%);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  border-radius: 20px !important;
-  border: 1px solid var(--apple-glass-border) !important;
+  background: var(--ios-card) !important;
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border-radius: 22px !important;
+  border: 0.5px solid var(--ios-hairline) !important;
   box-shadow:
-    0 12px 34px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    0 10px 30px rgba(0, 0, 0, 0.38),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.19) !important;
-  box-shadow:
-    0 18px 42px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+@media (hover: hover) {
+  .card:hover {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+  }
 }
 
-/* Apple Dark Overrides for Dynamic & Tailwind Classes */
-body.apple-dark .bg-white {
-  background-color: rgba(28, 28, 32, 0.72) !important;
-}
-
-body.apple-dark .bg-slate-50 {
-  background-color: rgba(40, 40, 46, 0.52) !important;
-}
-
-body.apple-dark .bg-slate-100 {
-  background-color: rgba(54, 54, 62, 0.62) !important;
-}
-
-body.apple-dark .hover\:bg-slate-50:hover {
-  background-color: rgba(58, 58, 66, 0.55) !important;
-}
-
-body.apple-dark .text-slate-900 {
-  color: #f5f5f7 !important;
-}
-
-body.apple-dark .text-slate-800 {
-  color: #e5e5ea !important;
-}
-
-body.apple-dark .text-slate-700 {
-  color: #d1d1d6 !important;
-}
-
-body.apple-dark .text-slate-600 {
-  color: #aeaeb2 !important;
-}
-
+/* Dark Theme Surface Mappings */
+body.apple-dark .bg-white { background-color: rgba(28, 28, 30, 0.78) !important; }
+body.apple-dark .bg-slate-50 { background-color: rgba(44, 44, 46, 0.45) !important; }
+body.apple-dark .bg-slate-100 { background-color: rgba(58, 58, 60, 0.55) !important; }
+body.apple-dark .hover\:bg-slate-50:hover { background-color: rgba(58, 58, 60, 0.50) !important; }
+body.apple-dark .text-slate-900 { color: #f5f5f7 !important; }
+body.apple-dark .text-slate-800 { color: #e5e5ea !important; }
+body.apple-dark .text-slate-700 { color: #d1d1d6 !important; }
+body.apple-dark .text-slate-600 { color: #aeaeb2 !important; }
 body.apple-dark .text-slate-500,
-body.apple-dark .text-slate-400 {
-  color: #8e8e93 !important;
-}
-
+body.apple-dark .text-slate-400 { color: #8e8e93 !important; }
 body.apple-dark .border-slate-200,
 body.apple-dark .border-slate-100,
 body.apple-dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }
 
+/* Prevent iOS Safari auto-zoom on form inputs (requires >= 16px) */
 body.apple-dark input,
 body.apple-dark select,
 body.apple-dark textarea {
-  background-color: rgba(38, 38, 44, 0.85) !important;
+  font-size: 16px !important;
+  min-height: 44px;
+  background-color: rgba(44, 44, 46, 0.82) !important;
   color: #f5f5f7 !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 12px !important;
   color-scheme: dark;
 }
 
+@media (min-width: 768px) {
+  body.apple-dark input,
+  body.apple-dark select,
+  body.apple-dark textarea {
+    font-size: 13px !important;
+    min-height: 38px;
+  }
+}
+
 body.apple-dark input::placeholder {
-  color: #6e6e73 !important;
+  color: #636366 !important;
 }
 
-/* Auth Modal Glass */
+/* Modal Frosted Sheet */
 body.apple-dark #authModal > div {
-  background: rgba(24, 24, 28, 0.86) !important;
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.72);
+  background: rgba(24, 24, 26, 0.88) !important;
+  backdrop-filter: blur(36px) saturate(185%);
+  -webkit-backdrop-filter: blur(36px) saturate(185%);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.78);
 }
 
-/* Vibrant Apple Status Badges */
+/* Apple Status Pills */
 .badge-normal {
-  background-color: rgba(48, 209, 88, 0.18);
+  background-color: rgba(48, 209, 88, 0.16);
   color: #30d158;
-  border: 1px solid rgba(48, 209, 88, 0.35);
+  border: 0.5px solid rgba(48, 209, 88, 0.35);
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
 }
 
 .badge-anomaly {
-  background-color: rgba(255, 55, 95, 0.2);
+  background-color: rgba(255, 69, 58, 0.18);
   color: #ff453a;
-  border: 1px solid rgba(255, 69, 58, 0.42);
+  border: 0.5px solid rgba(255, 69, 58, 0.42);
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   animation: pulse 2s infinite;
 }
 
 .badge-warning {
-  background-color: rgba(255, 159, 10, 0.18);
+  background-color: rgba(255, 159, 10, 0.16);
   color: #ff9f0a;
-  border: 1px solid rgba(255, 159, 10, 0.38);
+  border: 0.5px solid rgba(255, 159, 10, 0.36);
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
 }
 
-/* Smooth View Panel Entrance */
 .view-animate {
-  animation: appleFadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: appleFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes appleFadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.995);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .chart-container {
   position: relative;
-  height: 280px;
+  height: 220px;
   width: 100%;
+  touch-action: pan-y;
+}
+
+@media (min-width: 768px) {
+  .chart-container {
+    height: 280px;
+  }
 }
 
 @keyframes pulse {
@@ -229,24 +259,16 @@ body.apple-dark #authModal > div {
 
 @keyframes appleHeartbeat {
   0%, 100% { transform: scale(1); }
-  14% { transform: scale(1.14); }
+  14% { transform: scale(1.12); }
   28% { transform: scale(1); }
-  42% { transform: scale(1.1); }
+  42% { transform: scale(1.08); }
   70% { transform: scale(1); }
 }
 
-/* Sleek Dark Scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(18, 18, 22, 0.8);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.32);
-}
+/* Hide horizontal scrollbar on pill strips */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }

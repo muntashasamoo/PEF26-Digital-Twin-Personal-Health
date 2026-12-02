@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
   <title>Digital Twin for Personal Health - Course Project PEF26</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -61,8 +64,8 @@
         </div>
       </div>
 
-      <!-- Floating Pill Navigation Tabs Bar (Logged in only) -->
-      <div id="navTabsBar" class="hidden px-4 sm:px-6 pb-2.5 pt-1 border-t border-white/10 flex space-x-1.5 overflow-x-auto">
+      <!-- Floating Pill Navigation Tabs Bar (Desktop / Tablet) -->
+      <div id="navTabsBar" class="hidden px-4 sm:px-6 pb-2.5 pt-1 border-t border-white/10 flex space-x-1 overflow-x-auto no-scrollbar">
         <button onclick="switchTab('dashboard')" id="tabBtn-dashboard" class="tab-btn active-tab text-xs font-semibold flex items-center space-x-1.5">
           <i class="fa-solid fa-gauge-high"></i><span>Dashboard (Twin)</span>
         </button>
@@ -822,10 +825,29 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+  <footer class="border-t border-white/10 py-5 text-center text-xs text-[#8E8E93] px-4">
     <p>Software Engineering Course Project &copy; 2026. PEF26 - Digital Twin for Personal Health.</p>
     <p class="mt-0.5">Submitted by Muntasha Samoo (S24CSC011) & Zuhaib Rasool (S24CSC018)</p>
   </footer>
+
+  <!-- Native iOS Floating Bottom Tab Bar (Mobile < 768px) -->
+  <nav id="mobileBottomNav" class="hidden md:hidden ios-bottom-bar grid grid-cols-5 gap-1">
+    <button onclick="switchTab('dashboard')" id="mobTab-dashboard" class="ios-tab-item active-ios-tab">
+      <i class="fa-solid fa-heart-pulse text-base"></i><span>Twin</span>
+    </button>
+    <button onclick="switchTab('trends')" id="mobTab-trends" class="ios-tab-item">
+      <i class="fa-solid fa-chart-line text-base"></i><span>Trends</span>
+    </button>
+    <button onclick="switchTab('forecast')" id="mobTab-forecast" class="ios-tab-item">
+      <i class="fa-solid fa-wand-magic-sparkles text-base"></i><span>Forecast</span>
+    </button>
+    <button onclick="switchTab('wearables')" id="mobTab-wearables" class="ios-tab-item">
+      <i class="fa-solid fa-pen-to-square text-base"></i><span>Log</span>
+    </button>
+    <button onclick="switchTab('info')" id="mobTab-info" class="ios-tab-item">
+      <i class="fa-solid fa-compass text-base"></i><span>Guide</span>
+    </button>
+  </nav>
 
   <!-- AUTHENTICATION MODAL (Register / Login / Demo Switcher) -->
   <div id="authModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">

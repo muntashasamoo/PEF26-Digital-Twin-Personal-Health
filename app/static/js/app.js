@@ -444,6 +444,42 @@ async function triggerSyncNow() {
   }
 }
 
+async function submitManualHealthEntry(e) {
+  e.preventDefault();
+  const msgEl = document.getElementById('manualEntryMsg');
+  msgEl.classList.add('hidden');
+
+  const dateVal = document.getElementById('manualDate').value || null;
+  const stepsVal = document.getElementById('manualSteps').value;
+  const hrVal = document.getElementById('manualHR').value;
+  const rhrVal = document.getElementById('manualRHR').value;
+  const sleepVal = document.getElementById('manualSleep').value;
+
+  const payload = {
+    date_str: dateVal,
+    steps: stepsVal !== '' ? parseInt(stepsVal, 10) : null,
+    heart_rate: hrVal !== '' ? parseFloat(hrVal) : null,
+    resting_heart_rate: rhrVal !== '' ? parseFloat(rhrVal) : null,
+    sleep_duration: sleepVal !== '' ? parseFloat(sleepVal) : null,
+  };
+
+  try {
+    const res = await apiCall('/wearables/manual-entry', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    msgEl.textContent = `${res.message} (Anomalies flagged: ${res.anomalies_flagged})`;
+    msgEl.className = 'text-xs mt-3 font-semibold text-emerald-600';
+    msgEl.classList.remove('hidden');
+    loadDashboard();
+    loadUnreadAlertsCount();
+  } catch (err) {
+    msgEl.textContent = err.message;
+    msgEl.className = 'text-xs mt-3 font-semibold text-red-600';
+    msgEl.classList.remove('hidden');
+  }
+}
+
 // ----------------- Tab 5: Alerts ----------------- //
 
 async function loadUnreadAlertsCount() {

@@ -220,3 +220,106 @@ def sync_wearable_data(user_id: int, days_to_sync: int = 1, simulate_failure: bo
         "anomalies_flagged": len(anomalies_detected),
         "baseline_status": baseline_result
     }
+
+
+def save_manual_health_entry(
+    user_id: int,
+    date_str: Optional[str] = None,
+    steps: Optional[int] = None,
+    heart_rate: Optional[float] = None,
+    resting_heart_rate: Optional[float] = None,
+    sleep_duration: Optional[float] = None,
+) -> Dict:
+    """
+    Saves a user-entered daily health log (steps, HR, RHR, sleep) through the same
+    cleaning, AES-256 encryption, anomaly detection, and baseline pipeline.
+    """
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT has_consented FROM consents WHERE user_id = ?", (user_id,))
+    c_row = cursor.fetchone()
+    if not c_row or not c_row["has_consented"]:
+        conn.close()
+        return {"success": False, "error": "Consent required. Please grant data collection consent in Settings first (FR-02)."}
+
+    target_date_str = date_str or datetime.now().strftime("%Y-%m-%d")
+    try:
+        target_dt = datetime.strptime(target_date_str, "%Y-%m-%d")
+    except ValueError:
+        conn.close()
+        return {"success": False, "error": "Invalid date format. Expected YYYY-MM-DD."}
+
+    raw_reading = {
+        "timestamp": target_dt.isoformat(),
+        "date_str": target_date_str,
+        "heart_rate": heart_rate,
+        "resting_heart_rate": resting_heart_rate,
+        "sleep_duration": sleep_duration,
+        "steps": steps,
+    }
+    cleaned, warnings = clean_and_validate_record(raw_reading)
+    raw_enc = encrypt_data(str(raw_reading))
+
+    cursor.execute("SELECT id FROM health_metrics WHERE user_id = ? AND date_str = ?", (user_id, cleaned["date_str"]))
+    existing = cursor.fetchone()
+    if existing:
+        cursor.execute("""
+        UPDATE health_metrics
+        SET timestamp = ?,
+            heart_rate = COALESCE(?, heart_rate),
+            resting_heart_rate = COALESCE(?, resting_heart_rate),
+            sleep_duration = COALESCE(?, sleep_duration),
+            steps = COALESCE(?, steps),
+            is_cleaned = 1,
+            is_missing = 0,
+            raw_data_enc = ?
+        WHERE id = ?
+        """, (
+            cleaned["timestamp"],
+            cleaned["heart_rate"],
+            cleaned["resting_heart_rate"],
+            cleaned["sleep_duration"],
+            cleaned["steps"],
+            raw_enc,
+            existing["id"],
+        ))
+    else:
+        cursor.execute("""
+        INSERT INTO health_metrics
+        (user_id, timestamp, date_str, heart_rate, resting_heart_rate, sleep_duration, steps, is_cleaned, is_missing, raw_data_enc)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 1, 0, ?)
+        """, (
+            user_id,
+            cleaned["timestamp"],
+            cleaned["date_str"],
+            cleaned["heart_rate"],
+            cleaned["resting_heart_rate"],
+            cleaned["sleep_duration"],
+            cleaned["steps"],
+            raw_enc,
+        ))
+
+    conn.commit()
+    conn.close()
+
+    anomalies_detected = []
+    if cleaned["resting_heart_rate"] is not None:
+        a = evaluate_anomalies_for_metric(user_id, "resting_heart_rate", cleaned["resting_heart_rate"], cleaned["timestamp"])
+        if a:
+            anomalies_detected.append(a)
+    if cleaned["sleep_duration"] is not None:
+        a = evaluate_anomalies_for_metric(user_id, "sleep_duration", cleaned["sleep_duration"], cleaned["timestamp"])
+        if a:
+            anomalies_detected.append(a)
+
+    baseline_result = calculate_baseline_for_user(user_id)
+
+    return {
+        "success": True,
+        "message": f"Manual health entry saved for {cleaned['date_str']}.",
+        "date": cleaned["date_str"],
+        "warnings": warnings,
+        "anomalies_flagged": len(anomalies_detected),
+        "baseline_status": baseline_result,
+    }

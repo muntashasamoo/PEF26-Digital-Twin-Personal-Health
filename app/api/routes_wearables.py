@@ -12,7 +12,7 @@ from app.auth.service import get_current_user
 from app.database.db import get_connection
 from app.wearables.connector import (
     SUPPORTED_PROVIDERS, connect_wearable_account,
-    disconnect_wearable_account, sync_wearable_data
+    disconnect_wearable_account, sync_wearable_data, save_manual_health_entry
 )
 
 router = APIRouter(prefix="/wearables", tags=["Wearables Integration"])
@@ -24,6 +24,13 @@ class ConnectWearableRequest(BaseModel):
 class SyncRequest(BaseModel):
     days_to_sync: Optional[int] = 1
     simulate_failure: Optional[bool] = False
+
+class ManualEntryRequest(BaseModel):
+    date_str: Optional[str] = None
+    steps: Optional[int] = None
+    heart_rate: Optional[float] = None
+    resting_heart_rate: Optional[float] = None
+    sleep_duration: Optional[float] = None
 
 @router.get("/status")
 def get_wearable_status(current_user: dict = Depends(get_current_user)):
@@ -81,4 +88,21 @@ def trigger_manual_sync(req: SyncRequest, current_user: dict = Depends(get_curre
     )
     if not res.get("success"):
         raise HTTPException(status_code=502, detail=res.get("error"))
+    return res
+
+@router.post("/manual-entry")
+def log_manual_health_data(req: ManualEntryRequest, current_user: dict = Depends(get_current_user)):
+    """Allows a patient to manually log daily steps, heart rate, resting HR, and sleep."""
+    if all(v is None for v in (req.steps, req.heart_rate, req.resting_heart_rate, req.sleep_duration)):
+        raise HTTPException(status_code=400, detail="Please enter at least one health metric.")
+    res = save_manual_health_entry(
+        current_user["id"],
+        date_str=req.date_str,
+        steps=req.steps,
+        heart_rate=req.heart_rate,
+        resting_heart_rate=req.resting_heart_rate,
+        sleep_duration=req.sleep_duration,
+    )
+    if not res.get("success"):
+        raise HTTPException(status_code=400, detail=res.get("error"))
     return res

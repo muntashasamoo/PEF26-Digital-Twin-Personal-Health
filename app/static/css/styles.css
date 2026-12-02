@@ -223,6 +223,18 @@ body.apple-dark #authModal > div {
   50% { opacity: 0.7; }
 }
 
+.fa-heart-pulse {
+  animation: appleHeartbeat 2.4s ease-in-out infinite;
+}
+
+@keyframes appleHeartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.14); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
 /* Sleek Dark Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

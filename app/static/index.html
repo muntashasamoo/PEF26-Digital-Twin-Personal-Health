@@ -21,11 +21,11 @@
   <header class="mi-topbar sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex justify-between items-center h-14">
       <div class="flex items-center space-x-3">
-        <div class="w-9 h-9 rounded-2xl bg-[#FF6900] flex items-center justify-center text-white text-sm font-bold shadow-lg shadow-[#FF6900]/25">
+        <div class="w-9 h-9 rounded-xl bg-[#21242B] border border-white/10 flex items-center justify-center text-[#4A8FE7] text-sm font-bold">
           <i class="fa-solid fa-heart-pulse"></i>
         </div>
         <div>
-          <h1 class="text-sm sm:text-base font-semibold text-[#F9FAFB] tracking-tight leading-tight">Digital Twin</h1>
+          <h1 class="text-sm sm:text-base font-semibold text-[#F3F4F6] tracking-tight leading-tight">Digital Twin</h1>
           <p class="text-[11px] text-[#9CA3AF] hidden sm:block">PEF26 • Muntasha Samoo & Zuhaib Rasool</p>
         </div>
       </div>
@@ -33,21 +33,21 @@
       <div id="authHeaderControls" class="flex items-center space-x-2.5">
         <div id="loggedOutButtons" class="space-x-2">
           <button onclick="showAuthModal('login')" class="px-3.5 py-1.5 text-xs font-medium text-[#E5E7EB] hover:bg-white/10 rounded-full transition">Login</button>
-          <button onclick="showAuthModal('register')" class="px-4 py-1.5 text-xs font-semibold text-white bg-[#FF6900] hover:bg-[#e55e00] rounded-full transition">Register</button>
+          <button onclick="showAuthModal('register')" class="px-4 py-1.5 text-xs font-semibold text-white bg-[#4A8FE7] hover:bg-[#3B7DD4] rounded-full transition">Register</button>
         </div>
 
         <div id="loggedInProfile" class="hidden flex items-center space-x-2.5">
           <button onclick="switchTab('alerts')" class="relative p-2 text-[#9CA3AF] hover:text-white hover:bg-white/10 rounded-full transition" title="Alerts">
             <i class="fa-solid fa-bell text-sm"></i>
-            <span id="unreadBadge" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-[#FF6900] rounded-full"></span>
+            <span id="unreadBadge" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-[#4A8FE7] rounded-full"></span>
           </button>
 
           <div class="flex items-center space-x-2 bg-white/5 border border-white/10 rounded-full px-3 py-1">
-            <span id="userNameDisplay" class="text-xs font-medium text-[#F9FAFB] max-w-[110px] truncate">User</span>
-            <span id="userRoleBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase bg-[#FF6900]/20 text-[#FF8533]">Patient</span>
+            <span id="userNameDisplay" class="text-xs font-medium text-[#F3F4F6] max-w-[110px] truncate">User</span>
+            <span id="userRoleBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase bg-[#21242B] text-[#9CA3AF]">Patient</span>
           </div>
 
-          <button onclick="handleLogout()" class="p-2 text-[#9CA3AF] hover:text-[#F87171] hover:bg-white/10 rounded-full transition" title="Logout">
+          <button onclick="handleLogout()" class="p-2 text-[#9CA3AF] hover:text-[#FCA5A5] hover:bg-white/10 rounded-full transition" title="Logout">
             <i class="fa-solid fa-right-from-bracket text-sm"></i>
           </button>
         </div>
@@ -67,17 +67,17 @@
           <div>
             <div class="flex items-center space-x-2 mb-1.5">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Personal Health Twin</span>
-              <span id="baselineStatePill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FF6900]/15 text-[#FF8533]">Calibrating</span>
+              <span id="baselineStatePill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#21242B] text-[#D1D5DB]">Calibrating</span>
             </div>
-            <h2 id="baselineHeaderTitle" class="text-xl sm:text-2xl font-bold text-[#F9FAFB] tracking-tight">14-Day Baseline Progress</h2>
+            <h2 id="baselineHeaderTitle" class="text-xl sm:text-2xl font-bold text-[#F3F4F6] tracking-tight">14-Day Baseline Progress</h2>
             <p id="baselineHeaderSubtitle" class="text-xs text-[#9CA3AF] mt-1">Your digital twin learns your normal physiological pattern over 14 valid days.</p>
           </div>
 
           <div class="flex items-center space-x-2.5 w-full sm:w-auto">
-            <button onclick="triggerSyncNow()" class="flex-1 sm:flex-initial px-4 py-2.5 bg-white/5 hover:bg-white/10 text-[#F9FAFB] border border-white/10 rounded-full text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
+            <button onclick="triggerSyncNow()" class="flex-1 sm:flex-initial px-4 py-2.5 bg-[#21242B] hover:bg-[#2A2E37] text-[#F3F4F6] border border-white/10 rounded-full text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
               <i class="fa-solid fa-rotate"></i><span>Sync Now</span>
             </button>
-            <button onclick="exportPdfReport()" class="flex-1 sm:flex-initial px-4 py-2.5 bg-[#FF6900] hover:bg-[#e55e00] text-white rounded-full text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
+            <button onclick="exportPdfReport()" class="flex-1 sm:flex-initial px-4 py-2.5 bg-[#4A8FE7] hover:bg-[#3B7DD4] text-white rounded-full text-xs font-semibold flex items-center justify-center space-x-1.5 transition">
               <i class="fa-solid fa-file-pdf"></i><span>Export PDF</span>
             </button>
           </div>
@@ -86,10 +86,10 @@
         <div class="mt-5">
           <div class="flex justify-between text-xs text-[#9CA3AF] mb-1.5">
             <span id="baselineProgressText">Accumulated: 0 / 14 Days</span>
-            <span id="baselinePercentText" class="font-semibold text-[#F9FAFB]">0%</span>
+            <span id="baselinePercentText" class="font-semibold text-[#F3F4F6]">0%</span>
           </div>
           <div class="w-full bg-white/5 rounded-full h-2 overflow-hidden">
-            <div id="baselineProgressBar" class="bg-gradient-to-r from-[#FF6900] to-[#34D399] h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
+            <div id="baselineProgressBar" class="bg-[#4A8FE7] h-2 rounded-full transition-all duration-700" style="width: 0%"></div>
           </div>
         </div>
       </div>
@@ -653,52 +653,52 @@
 
     <!-- 10. PLATFORM GUIDE & INFO PAGE -->
     <div id="view-info" class="hidden space-y-6">
-      <div class="card p-6 bg-gradient-to-br from-[#0A84FF]/25 via-[#5E5CE6]/20 to-[#1C1C1E]/90 border border-white/15">
+      <div class="card p-6 sm:p-7">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0A84FF]/20 text-[#64D2FF] border border-[#0A84FF]/30">Platform Guide & Documentation</span>
-            <h2 class="text-2xl font-bold text-[#F5F5F7] mt-2">Digital Twin for Personal Health (PEF26)</h2>
-            <p class="text-xs text-[#D1D1D6] mt-1 max-w-2xl">An open-source, privacy-first personal health analytics system that builds your physiological Digital Twin, detects anomalies, and predicts 7-day health trends with zero paid subscriptions.</p>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">Platform Guide & Documentation</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-[#F3F4F6] mt-1.5">Digital Twin for Personal Health (PEF26)</h2>
+            <p class="text-xs text-[#9CA3AF] mt-1.5 max-w-2xl">An open-source, privacy-first personal health analytics system that builds your physiological Digital Twin, detects anomalies, and predicts 7-day health trends.</p>
           </div>
-          <div class="text-xs text-right">
-            <div class="font-bold text-[#F5F5F7]">Course Project Authors</div>
-            <div class="text-[#AEAEB2]">Muntasha Samoo (S24CSC011)</div>
-            <div class="text-[#AEAEB2]">Zuhaib Rasool (S24CSC018)</div>
+          <div class="text-xs md:text-right">
+            <div class="font-semibold text-[#F3F4F6]">Course Project Authors</div>
+            <div class="text-[#9CA3AF]">Muntasha Samoo (S24CSC011)</div>
+            <div class="text-[#9CA3AF]">Zuhaib Rasool (S24CSC018)</div>
           </div>
         </div>
       </div>
 
       <!-- Step-by-Step Navigation Guide -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="card p-5 space-y-2 border-t-2 border-t-[#0A84FF]/70">
-          <div class="text-xs font-bold text-[#0A84FF] uppercase">Step 1 • Onboarding</div>
-          <h3 class="text-sm font-bold text-[#F5F5F7]">Register & Grant Consent</h3>
-          <p class="text-xs text-[#AEAEB2]">New users register an account and grant data-processing consent in <strong>Settings & Privacy</strong> (FR-02) before logging or syncing health metrics.</p>
+        <div class="card p-5 space-y-2">
+          <div class="text-[11px] font-semibold text-[#4A8FE7] uppercase">Step 1 • Onboarding</div>
+          <h3 class="text-sm font-semibold text-[#F3F4F6]">Register & Grant Consent</h3>
+          <p class="text-xs text-[#9CA3AF]">New users register an account and grant data-processing consent in <strong>Settings</strong> (FR-02) before logging or syncing health metrics.</p>
         </div>
-        <div class="card p-5 space-y-2 border-t-2 border-t-[#30D158]/70">
-          <div class="text-xs font-bold text-[#30D158] uppercase">Step 2 • Data Ingestion</div>
-          <h3 class="text-sm font-bold text-[#F5F5F7]">Wearables or Manual Entry</h3>
-          <p class="text-xs text-[#AEAEB2]">Open <strong>Wearables & Sync</strong> to connect Fitbit, Oura, WHOOP, or Apple Health—or enter your daily steps, heart rate, resting HR, and sleep directly in <strong>Manual Daily Health Entry</strong>.</p>
+        <div class="card p-5 space-y-2">
+          <div class="text-[11px] font-semibold text-[#6EE7B7] uppercase">Step 2 • Data Ingestion</div>
+          <h3 class="text-sm font-semibold text-[#F3F4F6]">Wearables or Manual Entry</h3>
+          <p class="text-xs text-[#9CA3AF]">Open <strong>Log</strong> to connect Fitbit, Oura, WHOOP, or Apple Health—or enter your daily steps, heart rate, resting HR, and sleep directly.</p>
         </div>
-        <div class="card p-5 space-y-2 border-t-2 border-t-[#BF5AF2]/70">
-          <div class="text-xs font-bold text-[#BF5AF2] uppercase">Step 3 • Calibration</div>
-          <h3 class="text-sm font-bold text-[#F5F5F7]">14-Day Personal Baseline</h3>
-          <p class="text-xs text-[#AEAEB2]">The Digital Twin learns your personal normal range over 14 valid days. Even with 1–13 days logged, you get instant dashboard vitals and a <strong>Preliminary Analysis</strong>.</p>
+        <div class="card p-5 space-y-2">
+          <div class="text-[11px] font-semibold text-[#C4B5FD] uppercase">Step 3 • Calibration</div>
+          <h3 class="text-sm font-semibold text-[#F3F4F6]">14-Day Personal Baseline</h3>
+          <p class="text-xs text-[#9CA3AF]">The Digital Twin learns your personal normal range over 14 valid days. Even with 1–13 days logged, you get instant dashboard vitals and a <strong>Preliminary Analysis</strong>.</p>
         </div>
-        <div class="card p-5 space-y-2 border-t-2 border-t-[#FF9F0A]/70">
-          <div class="text-xs font-bold text-[#FF9F0A] uppercase">Step 4 • AI & Alerts</div>
-          <h3 class="text-sm font-bold text-[#F5F5F7]">Trends, Alerts & 7-Day Forecast</h3>
-          <p class="text-xs text-[#AEAEB2]">Inspect animated 7d/30d graphs in <strong>Trends</strong>, Z-score anomaly warnings ($Z &gt; 2.0$) in <strong>Alerts</strong>, and Ridge Regression risk projections in <strong>7-Day ML Forecast</strong>.</p>
+        <div class="card p-5 space-y-2">
+          <div class="text-[11px] font-semibold text-[#FCD34D] uppercase">Step 4 • AI & Alerts</div>
+          <h3 class="text-sm font-semibold text-[#F3F4F6]">Trends, Alerts & 7-Day Forecast</h3>
+          <p class="text-xs text-[#9CA3AF]">Inspect animated 7d/30d graphs in <strong>Trends</strong>, Z-score anomaly warnings in <strong>Alerts</strong>, and Ridge Regression risk projections in <strong>Forecast</strong>.</p>
         </div>
-        <div class="card p-5 space-y-2 border-t-2 border-t-[#FF375F]/70">
-          <div class="text-xs font-bold text-[#FF375F] uppercase">Step 5 • Clinical Sharing</div>
-          <h3 class="text-sm font-bold text-[#F5F5F7]">Doctor Portal & PDF Reports</h3>
-          <p class="text-xs text-[#AEAEB2]">Download an appointment-ready clinical summary via <strong>Export PDF</strong>, or grant read-only access to a registered clinician in <strong>Doctor Portal</strong>.</p>
+        <div class="card p-5 space-y-2">
+          <div class="text-[11px] font-semibold text-[#FCA5A5] uppercase">Step 5 • Clinical Sharing</div>
+          <h3 class="text-sm font-semibold text-[#F3F4F6]">Doctor Portal & PDF Reports</h3>
+          <p class="text-xs text-[#9CA3AF]">Download an appointment-ready clinical summary via <strong>Export PDF</strong>, or grant read-only access to a registered clinician in <strong>Doctor</strong>.</p>
         </div>
-        <div class="card p-5 space-y-2 border-t-2 border-t-[#64D2FF]/70">
-          <div class="text-xs font-bold text-[#64D2FF] uppercase">Security & Roles</div>
-          <h3 class="text-sm font-bold text-[#F5F5F7]">Strict RBAC & AES-256 Privacy</h3>
-          <p class="text-xs text-[#AEAEB2]"><strong>Patient</strong> owns full twin data; <strong>Doctor</strong> has strictly read-only clinical access; <strong>Admin</strong> manages accounts with all health metrics redacted (NFR-04).</p>
+        <div class="card p-5 space-y-2">
+          <div class="text-[11px] font-semibold text-[#93C5FD] uppercase">Security & Roles</div>
+          <h3 class="text-sm font-semibold text-[#F3F4F6]">Strict RBAC & AES-256 Privacy</h3>
+          <p class="text-xs text-[#9CA3AF]"><strong>Patient</strong> owns full twin data; <strong>Doctor</strong> has strictly read-only clinical access; <strong>Admin</strong> manages accounts with all health metrics redacted (NFR-04).</p>
         </div>
       </div>
     </div>
@@ -745,64 +745,69 @@
     </button>
   </nav>
 
-  <!-- AUTHENTICATION MODAL (Register / Login / Demo Switcher) -->
-  <div id="authModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="card max-w-md w-full p-6 shadow-2xl relative">
+  <!-- Reveal Dock Pill (Appears Only When Dock Auto-Hides) -->
+  <button id="dockRevealBtn" onclick="revealDock()" class="hidden dock-reveal-pill">
+    <i class="fa-solid fa-bars mr-1.5"></i>Menu
+  </button>
+
+  <!-- AUTHENTICATION MODAL (Clean, Minimal, Zero-Overflow Mobile Sheet) -->
+  <div id="authModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl bg-[#17191E] border border-white/10 p-6 sm:p-8 shadow-2xl">
       <div class="text-center mb-6">
-        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center mx-auto text-xl mb-2 shadow-lg shadow-blue-500/20">
+        <div class="w-11 h-11 rounded-2xl bg-[#21242B] border border-white/10 text-[#4A8FE7] flex items-center justify-center mx-auto text-lg mb-3">
           <i class="fa-solid fa-heart-pulse"></i>
         </div>
-        <h3 id="authModalTitle" class="text-lg font-bold text-slate-900">Sign In to Your Health Twin</h3>
-        <p class="text-xs text-slate-500 mt-1">Course Project PEF26 - Digital Twin for Personal Health</p>
+        <h3 id="authModalTitle" class="text-lg font-semibold text-[#F3F4F6] tracking-tight">Sign In to Your Health Twin</h3>
+        <p class="text-xs text-[#9CA3AF] mt-1">PEF26 • Digital Twin for Personal Health</p>
       </div>
 
-      <!-- One-Click Instant Demo Login Buttons -->
-      <div class="mb-5 p-3 bg-blue-50/70 rounded-xl border border-blue-100">
-        <span class="text-[11px] font-bold text-blue-900 uppercase tracking-wider block mb-2 text-center">Quick Demo Accounts (One-Click)</span>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="fillDemo('user@digitaltwin.io', 'Password123!')" class="py-1.5 px-2 bg-white hover:bg-blue-100 text-blue-700 text-[11px] font-bold rounded shadow-sm border border-blue-200">Patient Twin</button>
-          <button onclick="fillDemo('doctor@hospital.org', 'DoctorPass123!')" class="py-1.5 px-2 bg-white hover:bg-blue-100 text-teal-700 text-[11px] font-bold rounded shadow-sm border border-teal-200">Doctor MD</button>
-          <button onclick="fillDemo('admin@digitaltwin.io', 'AdminPass123!')" class="py-1.5 px-2 bg-white hover:bg-blue-100 text-purple-700 text-[11px] font-bold rounded shadow-sm border border-purple-200">System Admin</button>
+      <!-- One-Click Instant Demo Login Pills -->
+      <div class="mb-6">
+        <span class="text-[11px] font-medium text-[#9CA3AF] block mb-2 text-center">Quick Demo Access</span>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="fillDemo('user@digitaltwin.io', 'Password123!')" class="py-2 px-2 bg-[#21242B] hover:bg-[#2A2E37] text-[#E5E7EB] text-xs font-medium rounded-xl border border-white/10 transition">Patient</button>
+          <button type="button" onclick="fillDemo('doctor@hospital.org', 'DoctorPass123!')" class="py-2 px-2 bg-[#21242B] hover:bg-[#2A2E37] text-[#E5E7EB] text-xs font-medium rounded-xl border border-white/10 transition">Doctor</button>
+          <button type="button" onclick="fillDemo('admin@digitaltwin.io', 'AdminPass123!')" class="py-2 px-2 bg-[#21242B] hover:bg-[#2A2E37] text-[#E5E7EB] text-xs font-medium rounded-xl border border-white/10 transition">Admin</button>
         </div>
       </div>
 
       <!-- Auth Form -->
       <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
         <div id="nameFieldGroup" class="hidden">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
-          <input type="text" id="authNameInput" placeholder="Jane Doe" class="w-full px-3.5 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          <label class="block text-xs font-medium text-[#D1D5DB] mb-1.5">Full Name</label>
+          <input type="text" id="authNameInput" placeholder="Jane Doe" class="w-full px-3.5 py-2.5 border focus:outline-none">
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-          <input type="email" id="authEmailInput" required placeholder="user@digitaltwin.io" class="w-full px-3.5 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          <label class="block text-xs font-medium text-[#D1D5DB] mb-1.5">Email Address</label>
+          <input type="email" id="authEmailInput" required placeholder="user@digitaltwin.io" class="w-full px-3.5 py-2.5 border focus:outline-none">
         </div>
 
         <div>
-          <div class="flex justify-between items-center mb-1">
-            <label class="block text-xs font-semibold text-slate-700">Password</label>
-            <span class="text-[10px] text-slate-400">Min 8 characters</span>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="block text-xs font-medium text-[#D1D5DB]">Password</label>
+            <span class="text-[11px] text-[#6B7280]">Min 8 chars</span>
           </div>
-          <input type="password" id="authPasswordInput" required placeholder="••••••••" class="w-full px-3.5 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          <input type="password" id="authPasswordInput" required placeholder="••••••••" class="w-full px-3.5 py-2.5 border focus:outline-none">
         </div>
 
         <div id="roleFieldGroup" class="hidden">
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Account Role</label>
-          <select id="authRoleSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs">
+          <label class="block text-xs font-medium text-[#D1D5DB] mb-1.5">Account Role</label>
+          <select id="authRoleSelect" class="w-full px-3.5 py-2.5 border focus:outline-none">
             <option value="user">Patient / Health Individual</option>
             <option value="doctor">Medical Professional (Doctor)</option>
           </select>
         </div>
 
-        <div id="authErrorMsg" class="hidden p-2.5 bg-red-50 text-red-700 rounded-lg text-xs font-medium"></div>
+        <div id="authErrorMsg" class="hidden p-3 bg-[#2A1C1E] border border-[#F87171]/30 text-[#FCA5A5] rounded-xl text-xs font-medium"></div>
 
-        <button type="submit" id="authSubmitBtn" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shadow-md shadow-blue-500/20 transition">
+        <button type="submit" id="authSubmitBtn" class="w-full py-3 bg-[#4A8FE7] hover:bg-[#3B7DD4] text-white rounded-xl text-sm font-semibold transition">
           Sign In
         </button>
       </form>
 
-      <div class="mt-4 text-center">
-        <button id="toggleAuthModeBtn" onclick="toggleAuthMode()" class="text-xs text-blue-600 hover:underline font-medium">
+      <div class="mt-5 text-center">
+        <button id="toggleAuthModeBtn" onclick="toggleAuthMode()" class="text-xs text-[#9CA3AF] hover:text-white font-medium transition">
           Need an account? Register here
         </button>
       </div>

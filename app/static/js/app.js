@@ -103,6 +103,8 @@ function showLoggedOutUI() {
   document.getElementById('authModal').classList.remove('hidden');
   document.getElementById('loggedOutButtons').classList.remove('hidden');
   document.getElementById('loggedInProfile').classList.add('hidden');
+  const revealBtn = document.getElementById('dockRevealBtn');
+  if (revealBtn) revealBtn.classList.add('hidden');
   document.getElementById('navTabsBar').classList.add('hidden');
 }
 
@@ -193,6 +195,40 @@ function handleLogout() {
 }
 
 // ----------------- Tab Navigation ----------------- //
+
+// Smart Auto-Hiding Bottom Dock Controller
+let _lastScrollY = window.scrollY;
+let _dockIdleTimer = null;
+
+function hideDock() {
+  const dock = document.getElementById('navTabsBar');
+  const revealBtn = document.getElementById('dockRevealBtn');
+  if (!dock || dock.classList.contains('hidden')) return;
+  dock.classList.add('dock-hidden');
+  if (revealBtn) revealBtn.classList.remove('hidden');
+}
+
+function revealDock() {
+  const dock = document.getElementById('navTabsBar');
+  const revealBtn = document.getElementById('dockRevealBtn');
+  if (!dock || dock.classList.contains('hidden')) return;
+  dock.classList.remove('dock-hidden');
+  if (revealBtn) revealBtn.classList.add('hidden');
+  clearTimeout(_dockIdleTimer);
+  _dockIdleTimer = setTimeout(() => {
+    if (window.scrollY > 40) hideDock();
+  }, 4500);
+}
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y > _lastScrollY + 12 && y > 40) {
+    hideDock();
+  } else if (y < _lastScrollY - 8 || y <= 20) {
+    revealDock();
+  }
+  _lastScrollY = y;
+}, { passive: true });
 
 function switchTab(tabId) {
   const tabs = ['dashboard', 'trends', 'forecast', 'wearables', 'alerts', 'doctor', 'admin', 'info', 'settings', 'diagrams'];

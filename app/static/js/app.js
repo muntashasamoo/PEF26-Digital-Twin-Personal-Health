@@ -88,12 +88,6 @@ function showAuthenticatedUI() {
     patSection.classList.remove('hidden');
   }
 
-  const mobNav = document.getElementById('mobileBottomNav');
-  if (mobNav) {
-    if (currentUser.role === 'user') mobNav.classList.remove('hidden');
-    else mobNav.classList.add('hidden');
-  }
-
   // Land on the role-appropriate screen
   if (currentUser.role === 'admin') {
     switchTab('admin');
@@ -109,8 +103,6 @@ function showLoggedOutUI() {
   document.getElementById('authModal').classList.remove('hidden');
   document.getElementById('loggedOutButtons').classList.remove('hidden');
   document.getElementById('loggedInProfile').classList.add('hidden');
-  const mobNav = document.getElementById('mobileBottomNav');
-  if (mobNav) mobNav.classList.add('hidden');
   document.getElementById('navTabsBar').classList.add('hidden');
 }
 
@@ -233,14 +225,6 @@ function switchTab(tabId) {
       activeBtn.classList.add('active-tab');
     }
   }
-
-  // Sync iOS mobile bottom tab bar highlight
-  ['dashboard', 'trends', 'forecast', 'wearables', 'info'].forEach(t => {
-    const mBtn = document.getElementById(`mobTab-${t}`);
-    if (!mBtn) return;
-    if (t === tabId) mBtn.classList.add('active-ios-tab');
-    else mBtn.classList.remove('active-ios-tab');
-  });
 
   // Load relevant tab data
   if (tabId === 'dashboard') loadDashboard();

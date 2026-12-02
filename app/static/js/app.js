@@ -120,20 +120,44 @@ function showAuthModal(mode = 'login') {
 
   errDiv.classList.add('hidden');
 
+  const segLogin = document.getElementById('segLoginBtn');
+  const segReg = document.getElementById('segRegisterBtn');
+
   if (mode === 'register') {
-    title.textContent = 'Create Your Health Twin Account';
-    submitBtn.textContent = 'Register';
+    title.textContent = 'Create Account';
+    submitBtn.textContent = 'Create Account';
     toggleBtn.textContent = 'Already have an account? Sign in';
     nameGroup.classList.remove('hidden');
     roleGroup.classList.remove('hidden');
+    if (segLogin && segReg) {
+      segReg.className = 'py-2 rounded-xl text-xs font-semibold bg-[#21242B] text-[#F3F4F6] transition';
+      segLogin.className = 'py-2 rounded-xl text-xs font-medium text-[#9CA3AF] hover:text-white transition';
+    }
   } else {
-    title.textContent = 'Sign In to Your Health Twin';
+    title.textContent = 'Welcome Back';
     submitBtn.textContent = 'Sign In';
     toggleBtn.textContent = 'Need an account? Register here';
     nameGroup.classList.add('hidden');
     roleGroup.classList.add('hidden');
+    if (segLogin && segReg) {
+      segLogin.className = 'py-2 rounded-xl text-xs font-semibold bg-[#21242B] text-[#F3F4F6] transition';
+      segReg.className = 'py-2 rounded-xl text-xs font-medium text-[#9CA3AF] hover:text-white transition';
+    }
   }
   modal.classList.remove('hidden');
+}
+
+function togglePasswordVisibility() {
+  const input = document.getElementById('authPasswordInput');
+  const icon = document.getElementById('pwdEyeIcon');
+  if (!input || !icon) return;
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'fa-regular fa-eye-slash text-xs';
+  } else {
+    input.type = 'password';
+    icon.className = 'fa-regular fa-eye text-xs';
+  }
 }
 
 function toggleAuthMode() {

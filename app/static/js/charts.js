@@ -66,6 +66,14 @@ function renderSingleLineChart(canvasId, label, labels, data, unit, colorHex, ba
   const totalDuration = 1100;
   const delayBetweenPoints = data.length > 1 ? totalDuration / data.length : 0;
 
+  const isLight = document.body.classList.contains('apple-light');
+  const tickColor = isLight ? '#6b7280' : '#9ca3af';
+  const gridColor = isLight ? 'rgba(15, 23, 42, 0.06)' : 'rgba(255, 255, 255, 0.06)';
+  const tooltipBg = isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(24, 26, 32, 0.94)';
+  const tooltipTitle = isLight ? '#111827' : '#f3f4f6';
+  const tooltipBody = isLight ? '#374151' : '#e5e7eb';
+  const tooltipBorder = isLight ? '#e5e7eb' : 'rgba(255, 255, 255, 0.14)';
+
   charts[canvasId] = new Chart(ctx, {
     type: 'line',
     data: {
@@ -115,13 +123,13 @@ function renderSingleLineChart(canvasId, label, labels, data, unit, colorHex, ba
         legend: {
           display: true,
           position: 'top',
-          labels: { boxWidth: 10, font: { size: 11 }, color: '#AEAEB2', usePointStyle: true }
+          labels: { boxWidth: 10, font: { size: 11 }, color: tickColor, usePointStyle: true }
         },
         tooltip: {
-          backgroundColor: 'rgba(28, 28, 32, 0.92)',
-          titleColor: '#F5F5F7',
-          bodyColor: '#E5E5EA',
-          borderColor: 'rgba(255, 255, 255, 0.16)',
+          backgroundColor: tooltipBg,
+          titleColor: tooltipTitle,
+          bodyColor: tooltipBody,
+          borderColor: tooltipBorder,
           borderWidth: 1,
           padding: 10,
           cornerRadius: 12,
@@ -135,11 +143,11 @@ function renderSingleLineChart(canvasId, label, labels, data, unit, colorHex, ba
       scales: {
         x: {
           grid: { display: false },
-          ticks: { font: { size: 10 }, color: '#8E8E93', maxRotation: 45 }
+          ticks: { font: { size: 10 }, color: tickColor, maxRotation: 45 }
         },
         y: {
-          grid: { color: 'rgba(255, 255, 255, 0.06)' },
-          ticks: { font: { size: 10 }, color: '#8E8E93' }
+          grid: { color: gridColor },
+          ticks: { font: { size: 10 }, color: tickColor }
         }
       }
     }

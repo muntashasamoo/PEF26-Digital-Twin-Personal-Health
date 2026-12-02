@@ -220,6 +220,31 @@ function handleLogout() {
 
 // ----------------- Tab Navigation ----------------- //
 
+// Theme Manager (Light / Dark Mode)
+function applyTheme(mode) {
+  const icon = document.getElementById('themeIcon');
+  if (mode === 'light') {
+    document.body.classList.remove('apple-dark');
+    document.body.classList.add('apple-light');
+    if (icon) icon.className = 'fa-solid fa-moon text-sm';
+  } else {
+    document.body.classList.remove('apple-light');
+    document.body.classList.add('apple-dark');
+    if (icon) icon.className = 'fa-solid fa-sun text-sm';
+  }
+}
+
+function toggleTheme() {
+  const next = document.body.classList.contains('apple-light') ? 'dark' : 'light';
+  localStorage.setItem('theme', next);
+  applyTheme(next);
+  if (currentUser && currentUser.role === 'user') {
+    loadDashboard();
+  }
+}
+
+applyTheme(localStorage.getItem('theme') || 'dark');
+
 // Smart Auto-Hiding Bottom Dock Controller
 let _lastScrollY = window.scrollY;
 let _dockIdleTimer = null;
@@ -360,6 +385,34 @@ async function loadDashboard() {
     const bands = trendData.baseline_bands;
     renderSingleLineChart('chart-dash-rhr', 'Resting HR', trendData.labels, trendData.metrics.resting_heart_rate.values, 'bpm', '#f43f5e', bands.resting_heart_rate?.min, bands.resting_heart_rate?.max);
     renderSingleLineChart('chart-dash-sleep', 'Sleep', trendData.labels, trendData.metrics.sleep_duration.values, 'hrs', '#6366f1', bands.sleep_duration?.min, bands.sleep_duration?.max);
+
+    await loadDashLiveDatabase();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function loadDashLiveDatabase() {
+  try {
+    const data = await apiCall('/wearables/entries');
+    const entries = data.entries || [];
+    const countEl = document.getElementById('dashLiveDbCount');
+    const tbody = document.getElementById('dashLiveDbTableBody');
+    if (countEl) countEl.textContent = `${entries.length} rows`;
+    if (!tbody) return;
+    if (entries.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-[#6B7280]">No database records yet. Click "+ Add Entry" to log today\'s vitals.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = entries.slice(0, 7).map(row => `
+      <tr>
+        <td class="py-2 px-2 font-medium">${row.date_str}</td>
+        <td class="py-2 px-2">${row.steps !== null ? row.steps.toLocaleString() : '--'}</td>
+        <td class="py-2 px-2">${row.heart_rate !== null ? row.heart_rate + ' bpm' : '--'}</td>
+        <td class="py-2 px-2">${row.resting_heart_rate !== null ? row.resting_heart_rate + ' bpm' : '--'}</td>
+        <td class="py-2 px-2">${row.sleep_duration !== null ? row.sleep_duration + ' hrs' : '--'}</td>
+      </tr>
+    `).join('');
   } catch (err) {
     console.error(err);
   }

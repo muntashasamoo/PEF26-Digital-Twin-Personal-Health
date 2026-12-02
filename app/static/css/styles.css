@@ -225,6 +225,85 @@ body.apple-dark input::placeholder {
   font-size: 0.72rem;
 }
 
+/* Light Mode Theme (Calm Matte Off-White, Zero Neons) */
+body.apple-light {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  background-color: #f4f5f7;
+  color: #111827;
+  margin: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+body.apple-light .mi-topbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+body.apple-light .mi-bottom-dock {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #e5e7eb;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+body.apple-light .dock-reveal-pill {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: #e5e7eb;
+  color: #374151;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.10);
+}
+
+body.apple-light .dock-btn { color: #6b7280; }
+body.apple-light .dock-btn:hover { color: #111827; background: rgba(15, 23, 42, 0.05); }
+body.apple-light .dock-btn.active-tab,
+body.apple-light .dock-btn.active-admin { color: #ffffff; background: var(--accent); }
+
+body.apple-light .card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+body.apple-light .bg-white { background-color: #ffffff !important; }
+body.apple-light .bg-slate-50 { background-color: #f9fafb !important; }
+body.apple-light .bg-slate-100 { background-color: #f3f4f6 !important; }
+body.apple-light .text-slate-900,
+body.apple-light .text-\[\#F3F4F6\],
+body.apple-light .text-\[\#E5E7EB\] { color: #111827 !important; }
+body.apple-light .text-slate-800,
+body.apple-light .text-slate-700,
+body.apple-light .text-\[\#D1D5DB\] { color: #374151 !important; }
+body.apple-light .text-slate-600,
+body.apple-light .text-slate-500,
+body.apple-light .text-\[\#9CA3AF\] { color: #6b7280 !important; }
+body.apple-light .border-white\/10,
+body.apple-light .border-white\/5,
+body.apple-light .border-slate-200,
+body.apple-light .border-slate-100 { border-color: #e5e7eb !important; }
+body.apple-light .bg-\[\#21242B\],
+body.apple-light .bg-\[\#17191E\],
+body.apple-light .bg-\[\#101216\] { background-color: #f3f4f6 !important; }
+body.apple-light .auth-sheet { background-color: #ffffff !important; border-color: #e5e7eb !important; }
+body.apple-light input,
+body.apple-light select,
+body.apple-light textarea {
+  font-size: 16px !important;
+  min-height: 44px;
+  background-color: #f9fafb !important;
+  color: #111827 !important;
+  border-color: #d1d5db !important;
+  border-radius: 12px !important;
+  color-scheme: light;
+}
+@media (min-width: 768px) {
+  body.apple-light input,
+  body.apple-light select,
+  body.apple-light textarea {
+    font-size: 13px !important;
+    min-height: 40px;
+  }
+}
+
 /* Smooth Mobile Sheet Entrance */
 .auth-sheet {
   animation: sheetSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
